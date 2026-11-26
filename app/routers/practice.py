@@ -21,7 +21,8 @@ def _queue_items(db: Session, user_id: int, wordlist_id: int, due: date):
     items = [
         TodayItem(i=idx + 1, audio_url=f"/api/voice/{w.audio or ''}",
                   correct=w.word, cn=w.cn or "", ex=w.ex or "",
-                  example_en=w.example_en or "", example_cn=w.example_cn or "")
+                  example_cn=w.example_cn or "",
+                  example_audio=w.example_audio or "")
         for idx, w in enumerate(queue)
     ]
     return queue, items

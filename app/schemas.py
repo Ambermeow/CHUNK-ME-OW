@@ -69,8 +69,8 @@ class TodayItem(BaseModel):
     correct: str
     cn: str
     ex: str
-    example_en: str = ""
     example_cn: str = ""
+    example_audio: str = ""
 
 
 class TodayOut(BaseModel):
@@ -140,7 +140,7 @@ class AdminWordOut(BaseModel):
     id: int
     word: str
     cn: str
-    example_en: str
+    ex: str
     example_cn: str
     valid_flag: bool
     added_on: date
@@ -149,7 +149,7 @@ class AdminWordOut(BaseModel):
 class AdminWordUpdate(BaseModel):
     word: str | None = Field(default=None, min_length=1, max_length=255)
     cn: str | None = Field(default=None, max_length=512)
-    example_en: str | None = Field(default=None, max_length=1024)
+    ex: str | None = Field(default=None, max_length=1024)
     example_cn: str | None = Field(default=None, max_length=1024)
     valid_flag: bool | None = None
 

@@ -56,8 +56,9 @@ class Word(Base):
     ex: Mapped[str | None] = mapped_column(String(1024))
     valid_flag: Mapped[bool] = mapped_column(
         Boolean, default=True, nullable=False, server_default=true())
-    example_en: Mapped[str | None] = mapped_column(String(1024))
-    example_cn: Mapped[str | None] = mapped_column(String(1024))
+    example_cn: Mapped[str | None] = mapped_column(String(1024))  # ex 列例句的中文释义
+    example_audio: Mapped[str | None] = mapped_column(String(64))  # 例句发音音频文件名
+    note: Mapped[str | None] = mapped_column(String(1024))  # 备注
     added_on: Mapped[date] = mapped_column(Date, nullable=False)
     audio: Mapped[str | None] = mapped_column(String(64))
 

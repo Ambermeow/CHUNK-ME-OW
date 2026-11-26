@@ -132,14 +132,14 @@ def test_admin_view_edit_delete(client):
 
     rows = client.get(f"/api/admin/wordlists/{wl}/words", headers=hdr).json()
     assert [w["id"] for w in rows] == [wid]
-    assert rows[0]["valid_flag"] is True and rows[0]["example_en"] == ""
+    assert rows[0]["valid_flag"] is True and rows[0]["ex"] == "Ex editme."
 
     r = client.put(f"/api/admin/words/{wid}", headers=hdr, json={
-        "cn": "新释义", "example_en": "Use editme here.",
+        "cn": "新释义", "ex": "Use editme here.",
         "example_cn": "在这里使用 editme。"})
     assert r.status_code == 200
     j = r.json()
-    assert j["cn"] == "新释义" and j["example_en"] == "Use editme here."
+    assert j["cn"] == "新释义" and j["ex"] == "Use editme here."
     assert j["example_cn"] == "在这里使用 editme。"
 
     r = client.put(f"/api/admin/words/{wid}", headers=hdr,
@@ -153,20 +153,23 @@ def test_admin_view_edit_delete(client):
 
 
 def test_today_includes_examples(client):
-    """/today 携带例句字段；无例句为空串不报错。"""
+    """/today 携带例句字段（ex + example_cn + example_audio）；无例句为空串不报错。"""
     _, hdr = register(client, "adm7@example.com")
     wl = first_wl(client, hdr)["id"]
     _import(client, hdr, ["withex", "noex"], wl_id=wl)
     wid = _words_map(client, hdr, wl)["withex"]["id"]
+    nid = _words_map(client, hdr, wl)["noex"]["id"]
     with SessionLocal() as db:
-        w = db.get(Word, wid)
-        w.example_en = "This chunk has an example."
-        w.example_cn = "这个词块有例句。"
+        db.get(Word, wid).example_cn = "这个词块有例句。"
+        db.get(Word, wid).example_audio = "abcdef012345.mp3"
+        db.get(Word, nid).ex = None
         db.commit()
 
     items = {it["correct"]: it for it in
              client.get("/api/today", headers=hdr,
                         params={"wordlist_id": wl}).json()["items"]}
-    assert items["withex"]["example_en"] == "This chunk has an example."
+    assert items["withex"]["ex"] == "Ex withex."
     assert items["withex"]["example_cn"] == "这个词块有例句。"
-    assert items["noex"]["example_en"] == "" and items["noex"]["example_cn"] == ""
+    assert items["withex"]["example_audio"] == "abcdef012345.mp3"
+    assert items["noex"]["ex"] == "" and items["noex"]["example_cn"] == ""
+    assert items["noex"]["example_audio"] == ""

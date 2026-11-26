@@ -277,13 +277,11 @@
   .wl-row.invalid .wl-w{color:var(--muted);text-decoration:line-through}
   .wl-off-tag{flex:none;font-size:11px;color:var(--err);background:var(--err-soft);border-radius:6px;padding:1px 7px}
   /* ---- 答对例句弹窗 ---- */
-  .ex-panel{width:min(560px,94vw)}
-  .ex-body{padding:18px 22px 22px}
+  .ex-inline{margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--soft,rgba(127,127,127,.08));text-align:left}
   .ex-en{font-size:16px;line-height:1.9;color:var(--ink)}
   .ex-cn{margin-top:10px;font-size:14.5px;color:var(--muted);display:none}
   .ex-cn.show{display:block}
-  .ex-actions{margin-top:16px;display:flex;gap:8px}
-  .ex-actions .btn{flex:none;padding:8px 18px;font-size:13.5px}
+  .ex-cn-btn{margin-top:10px;padding:6px 14px;font-size:13px}
   /* ---- 管理后台 ---- */
   .ad-lbl{display:block;font-size:12.5px;color:var(--muted);margin:10px 0 4px;font-weight:600}
   .ad-ta{width:100%;min-height:64px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;
@@ -386,12 +384,18 @@
     <div class="row">
       <button class="btn primary" id="btnSubmit">提交</button>
       <button class="btn ghost" id="btnNext" style="display:none">下一个</button>
+      <button class="btn ghost" id="btnPass" style="display:none" title="跳过这个词，今天不再重复">Pass 跳过</button>
     </div>
     <div class="speak-area" id="speakArea" style="display:none">
       <button class="speak-btn big" id="btnSpeak" type="button">&#127908; 开始朗读</button>
     </div>
     <div class="speak-fb" id="speakFb" style="display:none"></div>
     <div class="fb" id="fb"></div>
+    <div class="ex-inline" id="exInline" style="display:none">
+      <div class="ex-en" id="exInlineEn"></div>
+      <div class="ex-cn" id="exInlineCn"></div>
+      <button class="btn ghost ex-cn-btn" id="exInlineCnBtn" style="display:none">中文翻译</button>
+    </div>
   </div>
   <div class="empty" id="empty" style="display:none">今日无练习词，休息一下吧。</div>
   <div class="card finish" id="finish" style="display:none">
@@ -479,23 +483,6 @@
         <button class="btn primary" id="renameSubmit">保存</button>
       </div>
       <p class="imp-tip2">同一账户内词库名唯一，若与已有名称重复将自动追加后缀。</p>
-    </div>
-  </div>
-</div>
-
-<div class="wl-overlay" id="exOverlay">
-  <div class="wl-panel ex-panel">
-    <div class="wl-head">
-      <h3 id="exTitle">例句</h3>
-      <div class="grp"><button class="wl-close" id="exClose" title="关闭">&#10005;</button></div>
-    </div>
-    <div class="ex-body">
-      <div class="ex-en" id="exEn"></div>
-      <div class="ex-cn" id="exCn"></div>
-      <div class="ex-actions">
-        <button class="btn ghost" id="exShowCn" style="display:none">中文翻译</button>
-        <button class="btn primary" id="exOk">继续</button>
-      </div>
     </div>
   </div>
 </div>
@@ -774,7 +761,7 @@ function applyJudge(ok, errVal){
   renderProgress();
   save();
   /* 第 1 轮答对 → 弹例句（库里有才弹，无例句静默跳过） */
-  if (ok && phase === "first" && cur() && cur().example_en) showExample(cur());
+  if (ok && phase === "first" && cur() && cur().ex) showExample(cur());
 }
 
 function submit(){
@@ -796,6 +783,9 @@ function loadWord(){
   resetSpeak();
   $("input").value = ""; $("input").disabled = false;
   $("fb").className = "fb";
+  $("exInline").style.display = "none";
+  if (exPlayer){ exPlayer.pause(); }
+  $("btnPass").style.display = (phase === "roll") ? "" : "none";
   $("btnSubmit").style.display = ""; $("btnNext").style.display = "none";
   renderRoundUI();
   applyModeChrome();
@@ -1050,6 +1040,20 @@ function next(){
   loadWord();
 }
 
+/* 滚动复审阶段重复过多时可跳过该词：剩余次数计入进度，今天不再出现；
+   已有的真实作答记录照常提交，明日复习不受影响。 */
+function passWord(){
+  if (phase !== "roll") return;
+  var r = curRec();
+  r.met += Math.max(0, r.need);
+  r.need = 0; r.pass = true; r.skip = true;
+  renderProgress(); save();
+  var pend = pendingList("roll");
+  if (pend.length === 0){ finish(); return; }
+  idx = QUEUE.indexOf(pend[0]);
+  loadWord();
+}
+
 function finish(){
   state.done = true; save();
   $("card").style.display = "none";
@@ -1108,6 +1112,7 @@ $("input").addEventListener("input", function(){
   if (answered && !passedLast){ var fb = $("fb"); fb.className = "fb"; fb.innerHTML = ""; }
 });
 $("btnNext").addEventListener("click", next);
+$("btnPass").addEventListener("click", passWord);
 $("modeSwitch").addEventListener("click", function(e){
   var btn = e.target.closest ? e.target.closest(".mode-btn") : null;
   if (!btn) return;
@@ -1557,21 +1562,37 @@ function loadPractice(){
     });
 }
 
-/* ================= 答对例句弹窗 ================= */
+/* ================= 答对例句：内联显示在卡片内 + 播放例句发音 ================= */
+var exPlayer = null;
 function showExample(q){
-  $("exTitle").textContent = "例句 · " + q.correct;
-  $("exEn").textContent = q.example_en;
-  var cn = $("exCn");
+  $("exInlineEn").textContent = q.ex;
+  var cn = $("exInlineCn");
   cn.textContent = q.example_cn || "";
   cn.classList.remove("show");
-  $("exShowCn").style.display = q.example_cn ? "" : "none";
-  $("exOverlay").classList.add("open");
+  $("exInlineCnBtn").style.display = q.example_cn ? "" : "none";
+  $("exInline").style.display = "";
+  playExampleAudio(q);
 }
-$("exShowCn").addEventListener("click", function(){ $("exCn").classList.add("show"); });
-function closeEx(){ $("exOverlay").classList.remove("open"); }
-$("exOk").addEventListener("click", closeEx);
-$("exClose").addEventListener("click", closeEx);
-$("exOverlay").addEventListener("click", function(e){ if (e.target === this) closeEx(); });
+function playExampleAudio(q){
+  if (!q.example_audio || !/[0-9a-f]{12}\.mp3/.test(q.example_audio)) return;
+  var key = "ex:" + q.example_audio;
+  var cached = audioCache[key];
+  if (cached){ playExSrc(cached); return; }
+  fetchAudioBlob("/voice/" + q.example_audio).then(function(resp){
+    if (!resp.ok) throw new Error("voice " + resp.status);
+    return resp.blob();
+  }).then(function(blob){
+    var u = URL.createObjectURL(blob);
+    audioCache[key] = u;
+    playExSrc(u);
+  }).catch(function(err){ console.error("例句发音加载失败:", err); });
+}
+function playExSrc(u){
+  if (!exPlayer) exPlayer = new Audio();
+  exPlayer.src = u;
+  var p = exPlayer.play(); if (p && p.catch) p.catch(function(){});
+}
+$("exInlineCnBtn").addEventListener("click", function(){ $("exInlineCn").classList.add("show"); });
 
 /* ================= 管理后台（仅 admin 可见） ================= */
 var IS_ADMIN = false, AD_WL = null, AD_EDIT_ID = null;
@@ -1660,7 +1681,7 @@ function openAdminEdit(w){
   AD_EDIT_ID = w.id;
   $("adEditWord").value = w.word;
   $("adEditCn").value = w.cn || "";
-  $("adEditExEn").value = w.example_en || "";
+  $("adEditExEn").value = w.ex || "";
   $("adEditExCn").value = w.example_cn || "";
   $("adEditErr").textContent = "";
   $("adEditOverlay").classList.add("open");
@@ -1668,7 +1689,7 @@ function openAdminEdit(w){
 $("adEditSave").addEventListener("click", function(){
   var body = {
     word: $("adEditWord").value.trim(), cn: $("adEditCn").value.trim(),
-    example_en: $("adEditExEn").value.trim(), example_cn: $("adEditExCn").value.trim()
+    ex: $("adEditExEn").value.trim(), example_cn: $("adEditExCn").value.trim()
   };
   if (!body.word){ $("adEditErr").textContent = "单词不能为空"; return; }
   var btn = this; btn.disabled = true;

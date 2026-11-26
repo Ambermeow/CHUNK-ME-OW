@@ -47,8 +47,8 @@ def admin_words(wordlist_id: int, _: User = Depends(require_admin),
     for w in (db.query(Word).filter(Word.wordlist_id == wordlist_id)
               .order_by(Word.id).all()):
         out.append(AdminWordOut(
-            id=w.id, word=w.word, cn=w.cn or "",
-            example_en=w.example_en or "", example_cn=w.example_cn or "",
+            id=w.id, word=w.word, cn=w.cn or "", ex=w.ex or "",
+            example_cn=w.example_cn or "",
             valid_flag=w.valid_flag, added_on=w.added_on))
     return out
 
@@ -61,13 +61,13 @@ def admin_update_word(word_id: int, body: AdminWordUpdate,
     if word is None:
         raise HTTPException(status_code=404)
     data = body.model_dump(exclude_unset=True)
-    for field in ("word", "cn", "example_en", "example_cn", "valid_flag"):
+    for field in ("word", "cn", "ex", "example_cn", "valid_flag"):
         if field in data:
             setattr(word, field, data[field])
     db.commit()
     return AdminWordOut(
-        id=word.id, word=word.word, cn=word.cn or "",
-        example_en=word.example_en or "", example_cn=word.example_cn or "",
+        id=word.id, word=word.word, cn=word.cn or "", ex=word.ex or "",
+        example_cn=word.example_cn or "",
         valid_flag=word.valid_flag, added_on=word.added_on)
 
 
