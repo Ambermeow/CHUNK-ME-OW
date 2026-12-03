@@ -168,6 +168,22 @@
   .imp-result.ok{background:var(--ok-soft);color:var(--ok)}
   .imp-result.err{background:var(--err-soft);color:var(--err)}
   .imp-tip2{color:var(--muted);font-size:11.5px;line-height:1.6;margin:12px 0 0}
+  /* ---- 锻炼记录 ---- */
+  .ex-body{padding:14px 16px 18px;overflow:auto}
+  .ex-form{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin-bottom:10px}
+  .ex-form label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+  .ex-form input,.ex-form select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13.5px;font-family:inherit;outline:none}
+  .ex-form input:focus,.ex-form select:focus{border-color:var(--accent)}
+  .ex-form .full{grid-column:1/-1}
+  .ex-sub{margin:14px 0 6px;font-size:13px;font-weight:600;color:var(--ink)}
+  .ex-list{border-top:1px dashed var(--line);padding-top:4px}
+  .ex-row{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:13px}
+  .ex-row:last-child{border-bottom:none}
+  .ex-date{min-width:86px;color:var(--muted);font-size:12px}
+  .ex-type{font-weight:600;min-width:48px}
+  .ex-meta{flex:1;color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ex-src{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:1px 7px;flex:none}
+  .ex-del{border:none;background:transparent;color:var(--err);cursor:pointer;font-size:13px;padding:2px 6px;flex:none}
   /* ---- 登录 ---- */
   #authOverlay{position:fixed;inset:0;background:var(--bg);z-index:80;display:none;
         align-items:center;justify-content:center;padding:24px}
@@ -288,6 +304,60 @@
         font-family:inherit;font-size:14px;resize:vertical;outline:none;box-sizing:border-box}
   .ad-ta:focus{border-color:var(--accent)}
   #adminView .wl-card-name{padding-right:0}
+  /* ---- 模板背诵 ---- */
+  .tpl-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+  .tpl-tab{border:1.5px solid var(--line);background:var(--card);color:var(--muted);
+        border-radius:99px;padding:5px 16px;font-size:13px;cursor:pointer;font-family:inherit;
+        transition:all .12s}
+  .tpl-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .tpl-tab.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tpl-tab .tpl-tick{color:var(--ok);font-weight:700;margin-left:4px}
+  .tpl-cue{background:var(--accent-soft);border-left:3px solid var(--accent);
+        border-radius:8px;padding:16px 18px;margin:6px 0 4px;font-size:21px;font-weight:700;
+        color:#1e3a8a;text-align:center;line-height:1.7}
+  .tpl-cue .lbl{font-size:12px;color:var(--accent);font-weight:600;display:block;margin-bottom:4px}
+  .tpl-hint{color:var(--muted);font-size:13px;text-align:center;margin:8px 0 4px}
+  .tpl-mini-play{border:1px solid var(--line);background:var(--bg);color:var(--accent);
+        border-radius:8px;padding:4px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;
+        margin-left:8px;flex:none}
+  .tpl-mini-play:hover{border-color:var(--accent);background:var(--accent-soft)}
+  .tpl-reveal{background:var(--ok-soft);border-left:3px solid var(--ok);border-radius:8px;
+        padding:12px 16px;margin:14px 0 4px;font-size:16px;color:#064e3b;line-height:1.9}
+  .tpl-reveal .lbl{font-size:12px;color:var(--ok);font-weight:600;display:block;margin-bottom:2px}
+  .tpl-cue-list{margin:10px 0 4px}
+  .tpl-cue-row{display:flex;align-items:baseline;gap:6px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14.5px}
+  .tpl-cue-row:last-child{border-bottom:none}
+  .tpl-cue-n{color:var(--muted);flex:none;font-size:13px;min-width:22px}
+  .tpl-cue-t{flex:1}
+  .tpl-ear-row{display:flex;align-items:center;justify-content:space-between;gap:8px;
+        padding:9px 10px;border-bottom:1px dashed var(--line);font-size:14px;border-radius:8px}
+  .tpl-ear-row.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+  .tpl-ear-cue{flex:1}
+  .tpl-noaudio{color:var(--muted);font-size:12px;flex:none}
+  .tpl-self-msg{margin-top:10px;font-size:13px;color:var(--muted);text-align:center;min-height:20px}
+  .tpl-sec-done{text-align:center;padding:18px 0 8px;font-size:17px;color:var(--ok)}
+  .tpl-sec-done span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+  #tplSubmitMsg{margin-top:10px;font-size:13.5px;color:var(--ok);text-align:center;min-height:20px}
+  /* ---- 学情洞察面板 ---- */
+  #analyticsView{max-width:1040px}
+  .an-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin:16px 0 8px}
+  .an-toolbar label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted)}
+  .an-toolbar select,.an-toolbar input{padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font-size:13px;font-family:inherit;outline:none}
+  .an-toolbar select:focus,.an-toolbar input:focus{border-color:var(--accent)}
+  .an-toolbar .btn{flex:none;padding:8px 14px;font-size:13px}
+  .an-note{font-size:12px;color:var(--muted);margin:4px 0 10px;line-height:1.7}
+  .an-section{font-size:13px;font-weight:700;color:var(--ink);margin:18px 0 10px;border-left:3px solid var(--accent);padding-left:8px}
+  .an-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .an-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+  .an-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .an-card-title{font-size:14px;font-weight:700;color:var(--ink)}
+  .an-card-acts{display:flex;gap:4px;flex:none}
+  .an-act{width:24px;height:24px;border:1px solid var(--line);background:var(--bg);border-radius:6px;cursor:pointer;font-size:12px;color:var(--muted);line-height:1;padding:0}
+  .an-act:hover{color:var(--accent);border-color:var(--accent)}
+  .an-act.danger:hover{color:var(--err);border-color:var(--err)}
+  .an-chart{width:100%;height:220px}
+  .an-empty{padding:40px 12px;text-align:center;color:var(--muted);font-size:13px}
+  .an-card-note{font-size:11.5px;color:var(--muted);margin-top:6px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -314,22 +384,31 @@
   <div class="dash-body" id="dashBody">
     <div class="dash-title">词库看板</div>
     <div class="dash-sub"><span id="dashWlName"></span> · <span id="dashDate"></span></div>
-    <div class="dash-item"><span class="l">总词数</span><span class="v total clickable" id="s-total" title="点击查看词库全表"></span></div>
-    <div class="dash-item"><span class="l">我过过的词（已开始）</span><span class="v clickable" id="s-started" data-set="started"></span></div>
-    <div class="dash-item mastered"><span class="l">已掌握</span><span class="v clickable" id="s-mastered" data-set="mastered"></span></div>
-    <div class="dash-item"><span class="l">正在滚动复习（周期）</span><span class="v clickable" id="s-cycling" data-set="cycling"></span></div>
-    <div class="dash-item"><span class="l">每日回炉中</span><span class="v clickable" id="s-daily" data-set="daily"></span></div>
-    <div class="dash-item unstarted"><span class="l">完全未学</span><span class="v clickable" id="s-unstarted" data-set="unstarted"></span></div>
-    <div class="dash-item next"><span class="l">明日复习词库</span><span class="v clickable" id="s-next" data-set="next" title="点击查看明日复习列表"></span></div>
-    <div class="dash-est">每日新词 <b id="s-newcap">—</b> 个，预计还需 <b id="s-est"></b> 天可把未学词全部过一遍。</div>
-    <div class="dash-cfg">
-      <label for="newCapInput">每日新词量 N</label>
-      <input type="number" id="newCapInput" min="1" max="100" step="1">
-      <button class="btn primary" id="btnNewCap">确定</button>
+    <div id="dashSpell">
+      <div class="dash-item"><span class="l">总词数</span><span class="v total clickable" id="s-total" title="点击查看词库全表"></span></div>
+      <div class="dash-item"><span class="l">我过过的词（已开始）</span><span class="v clickable" id="s-started" data-set="started"></span></div>
+      <div class="dash-item mastered"><span class="l">已掌握</span><span class="v clickable" id="s-mastered" data-set="mastered"></span></div>
+      <div class="dash-item"><span class="l">正在滚动复习（周期）</span><span class="v clickable" id="s-cycling" data-set="cycling"></span></div>
+      <div class="dash-item"><span class="l">每日回炉中</span><span class="v clickable" id="s-daily" data-set="daily"></span></div>
+      <div class="dash-item unstarted"><span class="l">完全未学</span><span class="v clickable" id="s-unstarted" data-set="unstarted"></span></div>
+      <div class="dash-item next"><span class="l">明日复习词库</span><span class="v clickable" id="s-next" data-set="next" title="点击查看明日复习列表"></span></div>
+      <div class="dash-est">每日新词 <b id="s-newcap">—</b> 个，预计还需 <b id="s-est"></b> 天可把未学词全部过一遍。</div>
+      <div class="dash-cfg">
+        <label for="newCapInput">每日新词量 N</label>
+        <input type="number" id="newCapInput" min="1" max="100" step="1">
+        <button class="btn primary" id="btnNewCap">确定</button>
+      </div>
+      <div class="dash-note" id="newCapMsg"></div>
+      <div class="dash-note">注：估算 ≈ 未掌握词数 ÷ N；复习词（艾宾浩斯到期 + 当日回炉）在 N 之外按规则滚动加入，每日上限 40。</div>
+      <button class="btn primary dash-import" id="btnImport">＋ 导入词库</button>
     </div>
-    <div class="dash-note" id="newCapMsg"></div>
-    <div class="dash-note">注：估算 ≈ 未掌握词数 ÷ N；复习词（艾宾浩斯到期 + 当日回炉）在 N 之外按规则滚动加入，每日上限 40。</div>
-    <button class="btn primary dash-import" id="btnImport">＋ 导入词库</button>
+    <div id="dashTpl" style="display:none">
+      <div class="dash-item"><span class="l">今日背诵</span><span class="v" id="dtDone"></span></div>
+      <div class="dash-item"><span class="l">连续背诵</span><span class="v" id="dtStreak"></span></div>
+      <div class="dash-item"><span class="l">模板规模</span><span class="v" id="dtTotal"></span></div>
+    </div>
+    <button class="btn ghost dash-import" id="btnExercise" style="color:var(--accent)">锻炼记录</button>
+    <button class="btn ghost dash-import" id="btnAnalytics" style="color:var(--accent)">学情洞察</button>
     <button class="btn ghost dash-import" id="btnLogout" style="color:var(--muted)">退出登录</button>
   </div>
 </aside>
@@ -411,6 +490,59 @@
   </div>
 </div>
 
+<div class="wrap" id="templateView" style="display:none">
+  <header>
+    <div style="position:absolute;right:0">
+      <button class="btn ghost" id="btnTplRestart" style="flex:none;padding:4px 14px;font-size:12.5px">重新开始今日</button>
+    </div>
+    <button class="back-link" id="btnTplBack">&#8592; 返回词库列表</button>
+    <h1 id="tplTitle">模板背诵</h1>
+    <div class="sub"><span id="tplDate"></span> · 每日全量复习 · 看指示词背出模板句</div>
+  </header>
+  <div class="tpl-tabs" id="tplSecTabs"></div>
+  <div class="tpl-tabs" id="tplModeTabs">
+    <button class="mode-btn" data-tplmode="sentence">逐句背诵</button>
+    <button class="mode-btn" data-tplmode="full">整篇背诵</button>
+    <button class="mode-btn" data-tplmode="ear">磨耳朵</button>
+  </div>
+  <div class="bar" id="tplBar" style="display:none">
+    <div class="track"><div class="fill" id="tplFill"></div></div>
+    <div class="meta"><span id="tplProg">0 / 0</span><span id="tplRoundTag"></span></div>
+  </div>
+  <div id="tplBody"></div>
+  <div class="card finish" id="tplFinish" style="display:none">
+    <h2>今日模板背诵完成</h2>
+    <div class="stat">
+      <div><b id="tplFTotal"></b><span>总句数</span></div>
+      <div><b id="tplFOne" style="color:var(--ok)"></b><span>一遍过</span></div>
+      <div><b id="tplFRetry" style="color:var(--err)"></b><span>需重练</span></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">提交今日背诵结果，当天再次进入将显示已完成。</p>
+    <button class="btn primary" id="btnTplSubmit">提交今日结果</button>
+    <div id="tplSubmitMsg"></div>
+  </div>
+</div>
+
+<div class="wrap" id="analyticsView" style="display:none">
+  <header>
+    <button class="back-link" id="btnAnalyticsBack">&#8592; 返回词库列表</button>
+    <h1>学情洞察</h1>
+    <div class="sub">从结果倒推 · 维度 × 指标 自由组合 · n=1 描述性对比（非显著性检验）</div>
+  </header>
+  <div class="an-toolbar">
+    <label>词库<select id="anWl"><option value="">全部词库</option></select></label>
+    <label>起始日<input type="date" id="anStart"></label>
+    <label>结束日<input type="date" id="anEnd"></label>
+    <button class="btn ghost" id="anApply">应用筛选</button>
+    <button class="btn primary" id="anAdd">＋ 添加洞察卡</button>
+  </div>
+  <div class="an-note">核心假设：坚持有氧 → 背诵效率 / 长期记忆提升。eff_mem/eff_done 依赖计时（仅新数据）；一遍过率 / 恢复率 / 巩固率可回溯历史。间隔为时段中点估算，粗粒度。</div>
+  <div class="an-section">预设洞察</div>
+  <div class="an-grid" id="anPresets"></div>
+  <div class="an-section">自定义洞察 <span id="anCustomCount" style="color:var(--muted);font-weight:400"></span></div>
+  <div class="an-grid" id="anCustom"></div>
+</div>
+
 <audio id="player" preload="auto"></audio>
 
 <div class="wl-overlay" id="wlOverlay">
@@ -466,6 +598,53 @@
     <div class="preset-new">
       <input type="text" id="newWlName" maxlength="64" placeholder="或输入名称，新建一个空词库">
       <button class="btn primary" id="btnCreateWl">创建</button>
+    </div>
+  </div>
+</div>
+
+<div class="wl-overlay" id="exerciseOverlay">
+  <div class="wl-panel imp-panel">
+    <div class="wl-head">
+      <h3>锻炼记录</h3>
+      <div class="grp"><button class="wl-close" id="exClose" title="关闭">&#10005;</button></div>
+    </div>
+    <div class="ex-body">
+      <p class="imp-tip">按天记录体育锻炼，用于学情洞察（有氧/无氧对背诵效率与记忆的影响）。时段只分早/中/晚。</p>
+      <div class="ex-form">
+        <label>日期<input type="date" id="exDate"></label>
+        <label>类型<select id="exType"><option value="aerobic">有氧</option><option value="anaerobic">无氧</option><option value="mixed">混合</option><option value="none">无锻炼</option></select></label>
+        <label>时段<select id="exSlot"><option value="">未填</option><option value="morning">早上</option><option value="noon">中午</option><option value="evening">晚上</option></select></label>
+        <label>时长(分钟)<input type="number" id="exDur" min="0" max="1440" step="1" placeholder="可留空"></label>
+        <label class="full">备注<input type="text" id="exNote" maxlength="255" placeholder="可留空，如：跑步 5km"></label>
+      </div>
+      <div class="imp-actions"><button class="btn primary" id="exSave">保存当日</button></div>
+      <div class="imp-result" id="exMsg"></div>
+      <div class="ex-sub">最近记录</div>
+      <div class="ex-list" id="exList"><div class="wl-empty">加载中…</div></div>
+      <div class="ex-sub">口述批量回填</div>
+      <p class="imp-tip">每行一条：<b>日期 | 类型 | 时段 | 时长 | 备注</b>（时段/时长/备注可留空）。类型可写 有氧/无氧/混合/无 或 aerobic/anaerobic/mixed/none。回填标记为 recalled。</p>
+      <textarea id="exBatchText" class="imp-input" spellcheck="false" placeholder="2026-11-20 | 有氧 | 早上 | 30 | 跑步&#10;2026-11-21 | 无 |  |  |"></textarea>
+      <div class="imp-actions"><button class="btn ghost" id="exBatch">批量回填</button></div>
+      <div class="imp-result" id="exBatchMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wl-overlay" id="insightOverlay">
+  <div class="wl-panel imp-panel">
+    <div class="wl-head">
+      <h3>添加洞察卡</h3>
+      <div class="grp"><button class="wl-close" id="insightClose" title="关闭">&#10005;</button></div>
+    </div>
+    <div class="ex-body">
+      <p class="imp-tip">任选「维度 × 指标」组合，走同一分析引擎。预设卡只是固定组合。筛选沿用面板顶部的词库/日期。</p>
+      <div class="ex-form">
+        <label class="full">标题<input type="text" id="icTitle" maxlength="64" placeholder="如：早上 vs 晚上 一遍过率"></label>
+        <label>维度<select id="icDim"></select></label>
+        <label>指标<select id="icMetric"></select></label>
+      </div>
+      <div class="imp-actions"><button class="btn primary" id="icSave">添加卡片</button></div>
+      <div class="imp-result" id="icMsg"></div>
     </div>
   </div>
 </div>
@@ -526,10 +705,36 @@
 var API = "/api";
 var $ = function(id){ return document.getElementById(id); };
 function norm(s){ return (s||"").toLowerCase().replace(/[^a-z0-9]/g,""); }
+/* 美式→英式拼写映射（启动时从 /api/spelling/map 拉取）。
+   判词两侧先归一化为英式：写美式不算错，但提示英式拼写。 */
+var US2UK = {};
+function toBritish(s){
+  return String(s == null ? "" : s).replace(/[A-Za-z]+/g, function(t){
+    var uk = US2UK[t.toLowerCase()];
+    if (!uk) return t;
+    if (t === t.toUpperCase()) return uk.toUpperCase();
+    if (t.charAt(0) === t.charAt(0).toUpperCase()) return uk.charAt(0).toUpperCase() + uk.slice(1);
+    return uk;
+  });
+}
+function loadSpellingMap(){
+  authFetch("/spelling/map").then(function(j){ US2UK = (j && j.map) || {}; })
+    .catch(function(){ /* 拉取失败时保持英美严格一致判定 */ });
+}
+function usWordsIn(s){
+  var out = [], seen = {};
+  String(s == null ? "" : s).replace(/[A-Za-z]+/g, function(t){
+    var k = t.toLowerCase(), uk = US2UK[k];
+    if (uk && !seen[k]){ seen[k] = 1; out.push(t + " → " + uk); }
+    return t;
+  });
+  return out;
+}
 /* 冠词宽松判定：听音频时 a/the 分不清 —— 互换、多写、漏写 a/the 均不算错。
    做法：两侧先剔除全部 a/the，再逐词比对剩余部分（大小写/标点仍忽略）。 */
 function _isArt(t){ return t === "a" || t === "the"; }
 function judgeEq(v, c){
+  v = toBritish(v); c = toBritish(c);
   if (norm(v) === norm(c)) return true;
   function toks(s){
     return (s||"").toLowerCase().replace(/[^a-z0-9\s]/g," ")
@@ -642,7 +847,7 @@ function freshState(){
   for (i = 0; i < QUEUE.length; i++){
     rec[QUEUE[i].correct] = {attempts:0, errors:[], need:0, met:0, judged:false, pass:false};
   }
-  return {records:rec, done:false};
+  return {records:rec, done:false, startedAt:Date.now()};
 }
 function loadSaved(){
   try{
@@ -663,6 +868,7 @@ function loadSaved(){
           if (r.passRound && !r.pass){ r.pass = true; }
         }
       }
+      if (s.startedAt == null) s.startedAt = Date.now();
       return s;
     }
   }catch(e){}
@@ -769,9 +975,12 @@ function submit(){
   var q = cur();
   var val = (MODE === "meaning") ? slotsValue() : $("input").value.trim();
   if (!val){ return; }
-  var ok = judgeEq(val, q.correct);   // 大小写/空格/标点不计较；a/the 互换或多写不算错
+  var ok = judgeEq(val, q.correct);   // 大小写/空格/标点不计较；a/the 互换或多写不算错；美式拼写不算错
+  var us = usWordsIn(val);
+  var usNote = us.length
+    ? '<br><span style="color:#92400e">美式拼写不算错，英式拼写：' + esc(us.join("、")) + "</span>" : "";
   $("fb").innerHTML = '<span class="lbl">' + (ok ? "✔ 正确" : "✘ 拼错") + "</span><br>你的拼写：" + esc(val) +
-             "<br>正确拼写：<b>" + esc(q.correct) + "</b>" +
+             "<br>正确拼写：<b>" + esc(q.correct) + "</b>" + usNote +
              (q.cn ? "<br>中文释义：" + esc(q.cn) : "");
   applyJudge(ok, val);
   if (MODE === "meaning"){ $("slotsBox").children[0].focus(); }
@@ -1067,11 +1276,15 @@ function finish(){
 
 /* —— 完成页：查看详情 = POST /today/submit（幂等）+ 明细列表 —— */
 function resultsPayload(){
-  return {date: DATE, wordlist_id: CUR_WL ? CUR_WL.id : null, results: QUEUE.map(function(q){
-    var r = state.records[q.correct];
-    return {word: q.correct, attempts: r.attempts, errors: r.errors,
-            one_shot: r.errors.length === 0};
-  })};
+  var startedAt = (state && state.startedAt) ? state.startedAt : Date.now();
+  var dur = Math.max(0, Math.round((Date.now() - startedAt)/1000));
+  return {date: DATE, wordlist_id: CUR_WL ? CUR_WL.id : null,
+    started_at: new Date(startedAt).toISOString(), duration_sec: dur,
+    results: QUEUE.map(function(q){
+      var r = state.records[q.correct];
+      return {word: q.correct, attempts: r.attempts, errors: r.errors,
+              one_shot: r.errors.length === 0};
+    })};
 }
 function renderDetail(){
   var box = $("finishDetail"); box.innerHTML = ""; box.style.display = "";
@@ -1093,8 +1306,11 @@ function renderDetail(){
 $("btnDetail").addEventListener("click", function(){
   var btn = $("btnDetail");
   if (localStorage.getItem(queueKey() + "_submitted")){ renderDetail(); return; }
+  var payload = resultsPayload();
+  if (payload.duration_sec > 10800 &&
+      !confirm("本次计时超过 3 小时（可能含中断/隔夜），仍按此时长提交？")) return;
   btn.disabled = true; btn.textContent = "提交中…";
-  authFetch("/today/submit", {method:"POST", body: JSON.stringify(resultsPayload())})
+  authFetch("/today/submit", {method:"POST", body: JSON.stringify(payload)})
     .then(function(){
       localStorage.setItem(queueKey() + "_submitted", "1");
       btn.textContent = "已提交 ✓ 查看详情";
@@ -1161,29 +1377,35 @@ function loadDashboard(){
   return authFetch(wpath("/dashboard")).then(function(j){ STATS = j; renderDash(); });
 }
 
-/* —— 每日新词量 N：写库并刷新词库 —— */
+/* —— 每日新词量 N：写库并当天生效（已背部分按差额补足）—— */
 $("btnNewCap").addEventListener("click", function(){
   var n = parseInt($("newCapInput").value, 10);
   var msg = $("newCapMsg");
   if (!(n >= 1 && n <= 100)){ msg.textContent = "请输入 1–100 之间的整数"; return; }
-  // 今日是否已练过：已提交，或本地已有作答记录
-  var practiced = !!localStorage.getItem(queueKey() + "_submitted");
-  if (!practiced && state){
-    for (var k in state.records){ if (state.records[k].attempts > 0){ practiced = true; break; } }
-  }
   var btn = this; btn.disabled = true; msg.textContent = "保存中…";
   authFetch("/wordlists/" + CUR_WL.id, {method:"PUT", body: JSON.stringify({new_words_per_day: n})})
     .then(function(wl){ CUR_WL = wl; return loadDashboard(); })
     .then(function(){
-      if (practiced){
-        msg.textContent = "已保存：每日新词 " + n + " 个。今日已练习，新词量将从明日复习词库起生效。";
-        return;
-      }
       return authFetch(wpath("/today")).then(function(today){
+        var wasSubmitted = !!localStorage.getItem(queueKey() + "_submitted");
         DATE = today.date; QUEUE = today.items;
-        localStorage.removeItem(queueKey());
-        startFresh();
-        msg.textContent = "已保存：每日新词 " + n + " 个，今日词库已更新（共 " + QUEUE.length + " 词）。";
+        if (QUEUE.length === 0){
+          msg.textContent = wasSubmitted
+            ? "已保存：每日新词 " + n + " 个。今日任务已完成，无需补背。"
+            : "已保存：每日新词 " + n + " 个。今日队列已无待背词。";
+          return;
+        }
+        localStorage.removeItem(queueKey() + "_submitted");
+        var saved = loadSaved();           // 保留今天已练词的本地记录，只补新差额词
+        state = saved || freshState();
+        state.done = false; save();
+        $("finish").style.display = "none";
+        $("finishDetail").style.display = "none";
+        $("resumeBox").style.display = "none";
+        var bd = $("btnDetail"); bd.style.display = ""; bd.disabled = false; bd.textContent = "查看详情";
+        $("card").style.display = ""; $("empty").style.display = "none";
+        autoStart();
+        msg.textContent = "已保存：每日新词 " + n + " 个，当天生效，今日队列已更新（共 " + QUEUE.length + " 词）。";
       });
     })
     .catch(function(e){ msg.textContent = "保存失败：" + e.message; })
@@ -1379,6 +1601,239 @@ $("impSubmit").addEventListener("click", function(){
     .finally(function(){ btn.disabled = false; btn.textContent = "提交到词库"; });
 });
 
+/* ================= 锻炼记录（学情洞察数据源） ================= */
+function exToday(){
+  var d = new Date(Date.now() - 5*3600*1000);
+  return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+}
+var EX_TYPE_CN = {aerobic:"有氧", anaerobic:"无氧", mixed:"混合", none:"无锻炼"};
+var EX_SLOT_CN = {morning:"早上", noon:"中午", evening:"晚上"};
+function exTypeFrom(s){
+  s = (s||"").trim().toLowerCase();
+  var m = {"有氧":"aerobic","无氧":"anaerobic","混合":"mixed","无":"none","无锻炼":"none",
+           "aerobic":"aerobic","anaerobic":"anaerobic","mixed":"mixed","none":"none"};
+  return m[s] || null;
+}
+function exSlotFrom(s){
+  s = (s||"").trim().toLowerCase();
+  var m = {"早上":"morning","早":"morning","中午":"noon","中":"noon","晚上":"evening","晚":"evening",
+           "morning":"morning","noon":"noon","evening":"evening"};
+  return m[s] || "";
+}
+function loadExList(){
+  var box = $("exList");
+  authFetch("/exercise").then(function(rows){
+    if (!rows.length){ box.innerHTML = '<div class="wl-empty">还没有锻炼记录</div>'; return; }
+    box.innerHTML = "";
+    rows.slice().reverse().forEach(function(e){
+      var d = document.createElement("div"); d.className = "ex-row";
+      var meta = (EX_SLOT_CN[e.time_of_day]||"") + (e.duration_min!=null?(" · "+e.duration_min+" 分钟"):"") + (e.note?(" · "+e.note):"");
+      d.innerHTML = '<span class="ex-date"></span><span class="ex-type"></span><span class="ex-meta"></span><span class="ex-src"></span><button class="ex-del" title="删除">&#10005;</button>';
+      d.children[0].textContent = e.date;
+      d.children[1].textContent = EX_TYPE_CN[e.type]||e.type;
+      d.children[2].textContent = meta;
+      d.children[3].textContent = e.source==="recalled"?"口述":"记录";
+      d.children[4].addEventListener("click", function(){
+        authFetch("/exercise/"+e.date, {method:"DELETE"}).then(loadExList).catch(function(err){ alert("删除失败："+err.message); });
+      });
+      box.appendChild(d);
+    });
+  }).catch(function(e){ box.innerHTML = '<div class="wl-empty">加载失败：'+esc(e.message)+'</div>'; });
+}
+function openExercise(){
+  $("exDate").value = exToday();
+  $("exMsg").textContent = ""; $("exMsg").className = "imp-result";
+  $("exerciseOverlay").classList.add("open");
+  loadExList();
+}
+$("btnExercise").addEventListener("click", openExercise);
+$("exClose").addEventListener("click", function(){ $("exerciseOverlay").classList.remove("open"); });
+$("exerciseOverlay").addEventListener("click", function(e){ if (e.target === this) this.classList.remove("open"); });
+$("exSave").addEventListener("click", function(){
+  var btn = this, msg = $("exMsg");
+  var date = $("exDate").value;
+  if (!date){ msg.className="imp-result err"; msg.textContent="请选择日期"; return; }
+  var dur = $("exDur").value === "" ? null : parseInt($("exDur").value,10);
+  var body = {date:date, type:$("exType").value, time_of_day:$("exSlot").value||null,
+              duration_min:dur, note:$("exNote").value||null};
+  btn.disabled=true; msg.className="imp-result"; msg.textContent="保存中…";
+  authFetch("/exercise", {method:"POST", body:JSON.stringify(body)})
+    .then(function(){ msg.className="imp-result ok"; msg.textContent="✅ 已保存 "+date+" 的锻炼记录"; loadExList(); })
+    .catch(function(e){ msg.className="imp-result err"; msg.textContent="保存失败："+e.message; })
+    .finally(function(){ btn.disabled=false; });
+});
+$("exBatch").addEventListener("click", function(){
+  var btn=this, msg=$("exBatchMsg"), txt=$("exBatchText").value;
+  var lines = txt.split("\n"), items=[], errs=[];
+  lines.forEach(function(ln, i){
+    ln = ln.trim(); if (!ln) return;
+    var p = ln.split("|").map(function(s){return s.trim();});
+    var date = p[0];
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)){ errs.push("第"+(i+1)+"行日期无效："+date); return; }
+    var type = exTypeFrom(p[1]);
+    if (!type){ errs.push("第"+(i+1)+"行类型无效："+(p[1]||"")); return; }
+    var dur = (p[3]!=null && p[3]!=="") ? parseInt(p[3],10) : null;
+    if (dur!=null && !(dur>=0 && dur<=1440)){ errs.push("第"+(i+1)+"行时长无效"); return; }
+    items.push({date:date, type:type, time_of_day:exSlotFrom(p[2])||null, duration_min:dur, note:p[4]||null});
+  });
+  if (errs.length){ msg.className="imp-result err"; msg.textContent=errs.join("；"); return; }
+  if (!items.length){ msg.className="imp-result err"; msg.textContent="没有可回填的记录"; return; }
+  btn.disabled=true; msg.className="imp-result"; msg.textContent="回填中…";
+  authFetch("/exercise/batch", {method:"POST", body:JSON.stringify({items:items})})
+    .then(function(j){ msg.className="imp-result ok"; msg.textContent="✅ 已回填 "+j.upserted+" 天（标记为口述）"; $("exBatchText").value=""; loadExList(); })
+    .catch(function(e){ msg.className="imp-result err"; msg.textContent="回填失败："+e.message; })
+    .finally(function(){ btn.disabled=false; });
+});
+
+/* ================= 学情洞察面板 ================= */
+var AN_PRESETS = [
+  {title:"早/午/晚 背诵效率", dimension:"practice_slot", metric:"eff_mem"},
+  {title:"本周锻炼 vs 未锻炼", dimension:"week_active", metric:"one_shot_rate"},
+  {title:"上周锻炼 → 本周学力", dimension:"prev_week_active", metric:"one_shot_rate"},
+  {title:"有氧 vs 无氧", dimension:"exercise_type", metric:"one_shot_rate"},
+  {title:"运动频次剂量效应", dimension:"week_freq", metric:"one_shot_rate"},
+  {title:"运动–背诵间隔", dimension:"gap_bucket", metric:"one_shot_rate"},
+  {title:"错词长期记忆（恢复率）", dimension:"exercise_type", metric:"retention_next"},
+  {title:"近14天锻炼剂量 → 学力", dimension:"trailing14_freq", metric:"one_shot_rate"},
+  {title:"前4周规律锻炼 → 记忆", dimension:"trailing4_weeks", metric:"retention_next"}
+];
+var anCharts = [], AN_CUSTOM = [], AN_OPTIONS = null;
+function anFilters(){
+  return {wordlist_id:$("anWl").value||null, start:$("anStart").value||null, end:$("anEnd").value||null};
+}
+function anQS(p){
+  return Object.keys(p).filter(function(k){return p[k]!=null && p[k]!=="";})
+    .map(function(k){return encodeURIComponent(k)+"="+encodeURIComponent(p[k]);}).join("&");
+}
+function drawAnChart(el, j){
+  var gs = j.groups.filter(function(g){return g.n>0;});
+  if(!gs.length){ el.innerHTML='<div class="an-empty">暂无数据（积累练习/锻炼记录后显示）</div>'; return; }
+  if(!window.echarts){ el.innerHTML='<div class="an-empty">图表组件加载失败</div>'; return; }
+  var old=echarts.getInstanceByDom(el); if(old) old.dispose();
+  var chart=echarts.init(el); anCharts.push(chart);
+  var ratio=j.ratio;
+  var fmt=function(v){ return v==null?"—":(ratio?(v*100).toFixed(1)+"%":v.toFixed(2)); };
+  chart.setOption({
+    grid:{left:52,right:16,top:34,bottom:gs.length>4?60:40},
+    tooltip:{trigger:"axis",formatter:function(ps){
+      var g=gs[ps[0].dataIndex];
+      return g.label+"<br>均值 "+fmt(g.mean)+" · 中位 "+fmt(g.median)+"<br>样本 n="+g.n;
+    }},
+    xAxis:{type:"category",data:gs.map(function(g){return g.label;}),
+      axisLabel:{rotate:gs.length>4?30:0,fontSize:11,interval:0}},
+    yAxis:{type:"value",name:j.unit,nameTextStyle:{fontSize:11,color:"#6b7280"},
+      axisLabel:{fontSize:11,formatter:function(v){return ratio?(v*100).toFixed(0)+"%":v;}}},
+    series:[{type:"bar",data:gs.map(function(g){return g.mean;}),barMaxWidth:46,
+      itemStyle:{color:"#2563eb",borderRadius:[4,4,0,0]},
+      label:{show:true,position:"top",fontSize:11,color:"#6b7280",formatter:function(p){return fmt(p.value);}}}]
+  });
+  chart.resize();
+}
+function anCard(container, cfg, isCustom){
+  var card=document.createElement("div"); card.className="an-card";
+  var head=document.createElement("div"); head.className="an-card-head";
+  var chartDiv=document.createElement("div"); chartDiv.className="an-chart";
+  var note=document.createElement("div"); note.className="an-card-note";
+  if(isCustom){
+    head.innerHTML='<span class="an-card-title"></span><span class="an-card-acts">'+
+      '<button class="an-act" title="上移">&#8593;</button>'+
+      '<button class="an-act" title="下移">&#8595;</button>'+
+      '<button class="an-act danger" title="删除">&#10005;</button></span>';
+    head.children[0].textContent=cfg.title;
+    var acts=head.children[1].children;
+    acts[0].addEventListener("click",function(){anReorder(cfg.id,-1);});
+    acts[1].addEventListener("click",function(){anReorder(cfg.id,1);});
+    acts[2].addEventListener("click",function(){
+      if(!confirm("删除洞察卡「"+cfg.title+"」？"))return;
+      authFetch("/insight-cards/"+cfg.id,{method:"DELETE"}).then(renderAnalytics)
+        .catch(function(e){alert("删除失败："+e.message);});
+    });
+  } else {
+    head.innerHTML='<span class="an-card-title"></span>';
+    head.children[0].textContent=cfg.title;
+  }
+  card.appendChild(head); card.appendChild(chartDiv); card.appendChild(note);
+  container.appendChild(card);
+  var f=anFilters();
+  var p={dimension:cfg.dimension,metric:cfg.metric};
+  if(f.wordlist_id)p.wordlist_id=f.wordlist_id;
+  if(f.start)p.start=f.start;
+  if(f.end)p.end=f.end;
+  note.textContent="加载中…";
+  authFetch("/analytics/query?"+anQS(p)).then(function(j){
+    drawAnChart(chartDiv,j);
+    var m=j.meta, txt="样本 "+m.used+"/"+m.sessions+" 会话";
+    if(m.needs_duration && m.no_duration) txt+=" · "+m.no_duration+" 个无计时已剔除";
+    else if(m.excluded) txt+=" · "+m.excluded+" 个无有效值";
+    note.textContent=txt;
+  }).catch(function(e){ chartDiv.innerHTML='<div class="an-empty">加载失败</div>'; note.textContent=e.message; });
+}
+function anReorder(id,dir){
+  var ids=AN_CUSTOM.map(function(c){return c.id;});
+  var i=ids.indexOf(id), j=i+dir;
+  if(i<0||j<0||j>=ids.length)return;
+  var t=ids[i];ids[i]=ids[j];ids[j]=t;
+  authFetch("/insight-cards/order",{method:"PUT",body:JSON.stringify({ids:ids})})
+    .then(renderAnalytics).catch(function(e){alert("排序失败："+e.message);});
+}
+function renderAnalytics(){
+  anCharts.forEach(function(c){try{c.dispose();}catch(e){}}); anCharts=[];
+  var pre=$("anPresets"),cus=$("anCustom");
+  pre.innerHTML="";cus.innerHTML="";
+  AN_PRESETS.forEach(function(cfg){anCard(pre,cfg,false);});
+  authFetch("/insight-cards").then(function(cards){
+    AN_CUSTOM=cards;
+    $("anCustomCount").textContent=cards.length?"（"+cards.length+"）":"";
+    if(!cards.length){cus.innerHTML='<div class="an-empty">还没有自定义卡片。点击「＋ 添加洞察卡」，任选维度×指标自由组合。</div>';return;}
+    cards.forEach(function(c){anCard(cus,c,true);});
+  }).catch(function(e){cus.innerHTML='<div class="an-empty">加载失败：'+esc(e.message)+'</div>';});
+}
+function showAnalytics(){
+  document.body.classList.add("lists-mode");
+  $("listsView").style.display="none";
+  $("practiceView").style.display="none";
+  $("adminView").style.display="none";
+  $("templateView").style.display="none";
+  $("analyticsView").style.display="";
+  authFetch("/wordlists").then(function(wls){
+    var sel=$("anWl"),cur=sel.value;
+    sel.innerHTML='<option value="">全部词库</option>';
+    wls.forEach(function(w){if(w.kind==="template")return;var o=document.createElement("option");o.value=w.id;o.textContent=w.name;sel.appendChild(o);});
+    sel.value=cur;
+  }).catch(function(){});
+  renderAnalytics();
+}
+$("btnAnalytics").addEventListener("click",showAnalytics);
+$("btnAnalyticsBack").addEventListener("click",function(){showLists();});
+$("anApply").addEventListener("click",renderAnalytics);
+function fillIcSelects(){
+  var d=$("icDim"),m=$("icMetric");d.innerHTML="";m.innerHTML="";
+  AN_OPTIONS.dimensions.forEach(function(x){var o=document.createElement("option");o.value=x.key;o.textContent=x.label;d.appendChild(o);});
+  AN_OPTIONS.metrics.forEach(function(x){var o=document.createElement("option");o.value=x.key;o.textContent=x.label+"（"+x.unit+"）";m.appendChild(o);});
+}
+$("anAdd").addEventListener("click",function(){
+  $("icTitle").value="";$("icMsg").textContent="";$("icMsg").className="imp-result";
+  $("insightOverlay").classList.add("open");
+  if(AN_OPTIONS){fillIcSelects();return;}
+  authFetch("/analytics/options").then(function(o){AN_OPTIONS=o;fillIcSelects();})
+    .catch(function(e){$("icMsg").className="imp-result err";$("icMsg").textContent="选项加载失败："+e.message;});
+});
+$("insightClose").addEventListener("click",function(){$("insightOverlay").classList.remove("open");});
+$("insightOverlay").addEventListener("click",function(e){if(e.target===this)this.classList.remove("open");});
+$("icSave").addEventListener("click",function(){
+  var title=$("icTitle").value.trim(),msg=$("icMsg");
+  if(!title){msg.className="imp-result err";msg.textContent="请填写标题";return;}
+  var f=anFilters();
+  var body={title:title,dimension:$("icDim").value,metric:$("icMetric").value,
+    filters:{wordlist_id:f.wordlist_id?parseInt(f.wordlist_id,10):null,start:f.start,end:f.end}};
+  var btn=this;btn.disabled=true;msg.className="imp-result";msg.textContent="添加中…";
+  authFetch("/insight-cards",{method:"POST",body:JSON.stringify(body)})
+    .then(function(){$("insightOverlay").classList.remove("open");renderAnalytics();})
+    .catch(function(e){msg.className="imp-result err";msg.textContent="添加失败："+e.message;})
+    .finally(function(){btn.disabled=false;});
+});
+window.addEventListener("resize",function(){anCharts.forEach(function(c){try{c.resize();}catch(e){}});});
+
 /* ================= 看板展开/收起、重新开始 ================= */
 $("dashToggle").addEventListener("click", function(){
   $("dash").classList.toggle("open");
@@ -1394,7 +1849,9 @@ $("btnRestartDay").addEventListener("click", function(){
 /* ================= 音频自动播放解锁 ================= */
 var started = false;
 function armAudio(){
-  if (started) return; started = true;
+  if (started) return;
+  if ($("templateView").style.display !== "none") return;  // 模板视图用自己的播放器，不消耗解锁机会
+  started = true;
   setTimeout(function(){
     var a = $("player"), q = cur();
     if (a && a.paused && q && q.audio_url){ play(); }
@@ -1411,6 +1868,9 @@ function showLists(){
   $("listsView").style.display = "";
   $("practiceView").style.display = "none";
   $("adminView").style.display = "none";
+  $("templateView").style.display = "none";
+  $("analyticsView").style.display = "none";
+  setDashMode(false);
   $("wlGrid").innerHTML = '<div class="wl-empty">加载中…</div>';
   authFetch("/wordlists").then(renderListsGrid).catch(function(e){
     if (e.status === 401){ showAuth(); return; }
@@ -1421,14 +1881,19 @@ function renderListsGrid(wls){
   var grid = $("wlGrid"); grid.innerHTML = "";
   wls.forEach(function(wl){
     var c = document.createElement("div"); c.className = "wl-card";
+    var isTpl = wl.kind === "template";
+    var statsHtml = isTpl
+      ? '共 ' + (wl.section_count || 0) + ' 套 · ' + wl.total + ' 句 · ' + (wl.today_done ? '今日已背 ✓' : '今日未背') + ' · 连续 ' + (wl.streak || 0) + ' 天'
+      : '共 ' + wl.total + ' 词 · 已掌握 ' + wl.mastered + ' · 未学 ' + wl.unstarted;
+    var bottomHtml = isTpl ? '每日全量复习' : '每日新词 ' + wl.new_words_per_day + ' 个';
     c.innerHTML = '<div class="wl-card-acts">' +
         '<button class="wl-act" title="改名">&#9998;</button>' +
         '<button class="wl-act danger" title="删除">&#128465;</button></div>' +
       '<div class="wl-card-name"></div>' +
-      '<div class="wl-card-stats">共 ' + wl.total + ' 词 · 已掌握 ' + wl.mastered + ' · 未学 ' + wl.unstarted + '</div>' +
-      '<div class="wl-card-n">每日新词 ' + wl.new_words_per_day + ' 个</div>';
+      '<div class="wl-card-stats">' + statsHtml + '</div>' +
+      '<div class="wl-card-n">' + bottomHtml + '</div>';
     c.children[1].textContent = wl.name;
-    c.addEventListener("click", function(){ enterWordlist(wl); });
+    c.addEventListener("click", function(){ isTpl ? enterTemplate(wl) : enterWordlist(wl); });
     c.children[0].children[0].addEventListener("click", function(e){ e.stopPropagation(); openRename(wl); });
     c.children[0].children[1].addEventListener("click", function(e){ e.stopPropagation(); delWordlist(wl); });
     grid.appendChild(c);
@@ -1480,7 +1945,10 @@ function openPreset(){
       btn.addEventListener("click", function(){
         btn.disabled = true; btn.textContent = "添加中…";
         authFetch("/wordlists/" + p.id + "/add", {method:"POST"})
-          .then(function(wl){ $("presetOverlay").classList.remove("open"); enterWordlist(wl); })
+          .then(function(wl){
+            $("presetOverlay").classList.remove("open");
+            if (wl.kind === "template") enterTemplate(wl); else enterWordlist(wl);
+          })
           .catch(function(e){ btn.disabled = false; btn.innerHTML = "&#65291; 添加"; alert("添加失败：" + e.message); });
       });
       box.appendChild(row);
@@ -1512,6 +1980,9 @@ function enterWordlist(wl){
   CUR_WL = wl;
   document.body.classList.remove("lists-mode");
   $("listsView").style.display = "none";
+  $("templateView").style.display = "none";
+  $("analyticsView").style.display = "none";
+  setDashMode(false);
   $("practiceView").style.display = "";
   $("pracTitle").textContent = wl.name;
   $("dashWlName").textContent = wl.name;
@@ -1553,7 +2024,15 @@ function loadPractice(){
         $("btnDetail").style.display = "none";
         return;
       }
-      if (saved && saved.done){ state = saved; finish(); }
+      if (saved && saved.done){
+        if (!today.has_local_draft_hint && localStorage.getItem(queueKey() + "_submitted")){
+          // 本地已提交、但服务端今日无会话（日界调整/数据迁移把会话挪去了别的日期）：
+          // 该完成记录已过期，清掉并开始今天的新练习
+          localStorage.removeItem(queueKey());
+          localStorage.removeItem(queueKey() + "_submitted");
+          startFresh();
+        } else { state = saved; finish(); }
+      }
       else { state = saved ? saved : freshState(); if (saved) $("resumeBox").style.display = ""; autoStart(); }
     })
     .catch(function(e){
@@ -1561,6 +2040,837 @@ function loadPractice(){
       alert("加载失败：" + e.message);
     });
 }
+
+/* ================= 模板背诵：每日全量复习 =================
+   独立于练习引擎：TPL 状态 / tplSpeakState 录音 / tplAudio 播放，
+   不触碰 QUEUE、state、speakState、cur() 等。 */
+var TPL = null;
+var tplAudio = null, tplEarCur = null, tplEarTag = "", tplEarMode = "full";
+var tplCurItemId = null, tplScoringId = null, tplServerSummary = null, tplRenderedRetry = false;
+var tplUi = {revealedId: null, advanceTimer: null};
+var tplSpeakState = {rec: null, chunks: [], stream: null, timer: null, busy: false, cancel: false};
+var TPL_SENT_MAX = 20;   /* 逐句录音最长秒数：到点自动停止并评分 */
+var TPL_FULL_MAX = 120;  /* 整篇录音最长秒数 */
+
+function tplKey(){ return "tpl_" + UID + "_" + CUR_WL.id + "_" + TPL.date; }
+function tplCurSection(){ return TPL ? (TPL.sections[TPL.secIdx] || null) : null; }
+function freshTpl(j){
+  var recs = {}, i, k, its;
+  for (i = 0; i < (j.sections || []).length; i++){
+    its = j.sections[i].items || [];
+    for (k = 0; k < its.length; k++){
+      recs[its[k].word_id] = {attempts: 0, errors: [], judged: false, need: 0, pass: false, skip: false};
+    }
+  }
+  return {date: j.date, sections: j.sections || [], secIdx: 0, mode: "sentence",
+          records: recs, done: false, submitted: false, selfCheck: {}, retryTotals: {},
+          startedAt: Date.now()};
+}
+function saveTpl(){ try{ localStorage.setItem(tplKey(), JSON.stringify(TPL)); }catch(e){} }
+/* 合并本地草稿：以 word_id 建 records，缺失补齐 */
+function mergeTplDraft(draft){
+  var wid;
+  for (wid in TPL.records){
+    if (!Object.prototype.hasOwnProperty.call(TPL.records, wid)) continue;
+    var d = (draft.records || {})[wid];
+    if (!d) continue;
+    var r = TPL.records[wid];
+    r.attempts = d.attempts || 0;
+    r.errors = (d.errors || []).slice();
+    r.judged = !!d.judged;
+    r.need = d.need || 0;
+    r.pass = !!d.pass;
+    r.skip = !!d.skip;
+  }
+  if (typeof draft.secIdx === "number" && draft.secIdx >= 0 && draft.secIdx < TPL.sections.length) TPL.secIdx = draft.secIdx;
+  if (draft.mode === "sentence" || draft.mode === "full" || draft.mode === "ear") TPL.mode = draft.mode;
+  if (draft.selfCheck) TPL.selfCheck = draft.selfCheck;
+  if (draft.retryTotals) TPL.retryTotals = draft.retryTotals;
+  if (draft.startedAt) TPL.startedAt = draft.startedAt;
+}
+function tplClearAdvance(){
+  if (tplUi.advanceTimer){ clearTimeout(tplUi.advanceTimer); tplUi.advanceTimer = null; }
+}
+/* 看板切换：模板词库显示 dashTpl，普通词库显示艾宾浩斯行 dashSpell */
+function setDashMode(isTpl){
+  $("dashSpell").style.display = isTpl ? "none" : "";
+  $("dashTpl").style.display = isTpl ? "" : "none";
+  if (isTpl && CUR_WL){
+    $("dtDone").textContent = CUR_WL.today_done ? "已背 ✓" : "未背";
+    $("dtStreak").textContent = (CUR_WL.streak || 0) + " 天";
+    $("dtTotal").textContent = (CUR_WL.section_count || 0) + " 套 · " + (CUR_WL.total || 0) + " 句";
+  }
+}
+
+function enterTemplate(wl){
+  CUR_WL = wl;
+  document.body.classList.remove("lists-mode");
+  $("listsView").style.display = "none";
+  $("practiceView").style.display = "none";
+  $("adminView").style.display = "none";
+  $("analyticsView").style.display = "none";
+  $("templateView").style.display = "";
+  $("tplTitle").textContent = wl.name;
+  $("dashWlName").textContent = wl.name;
+  $("dash").classList.remove("open");
+  document.body.classList.remove("dash-open");
+  setDashMode(true);
+  tplClearAdvance();
+  tplStopAudio(); tplResetSpeak(true);
+  tplEarCur = null; tplEarTag = ""; tplEarMode = "full";
+  tplCurItemId = null; tplScoringId = null;
+  tplUi.revealedId = null;
+  tplServerSummary = null;
+  TPL = null;
+  $("tplSecTabs").innerHTML = "";
+  $("tplBody").innerHTML = '<div class="wl-empty">加载中…</div>';
+  $("tplFinish").style.display = "none";
+  $("tplBar").style.display = "none";
+  authFetch("/templates/today?wordlist_id=" + wl.id).then(function(j){
+    initTpl(j);
+  }).catch(function(e){
+    if (e.status === 401){ showAuth(); return; }
+    $("tplBody").innerHTML = '<div class="wl-empty">加载失败：' + esc(e.message) + '</div>';
+  });
+}
+
+function initTpl(j){
+  tplServerSummary = j.submitted_summary || null;
+  TPL = freshTpl(j);
+  var draft = null;
+  try{ draft = JSON.parse(localStorage.getItem(tplKey())); }catch(e){ draft = null; }
+  var hasDraft = !!(draft && draft.records);
+  if (hasDraft) mergeTplDraft(draft);
+  var wasSubmitted = !!localStorage.getItem(tplKey() + "_submitted");
+  TPL.submitted = wasSubmitted || (!!tplServerSummary && !hasDraft);
+  $("tplDate").textContent = j.date || "";
+  $("dashDate").textContent = j.date || "";
+  if (!hasDraft && tplServerSummary){
+    /* 今日已背（服务端记录）且本地无草稿：直接用服务端汇总显示完成卡 */
+    var wid;
+    for (wid in TPL.records){
+      if (Object.prototype.hasOwnProperty.call(TPL.records, wid)){
+        TPL.records[wid].judged = true;
+        TPL.records[wid].pass = true;
+      }
+    }
+    renderTplSecTabs();
+    updateTplModeUI();
+    $("tplBar").style.display = "none";
+    $("tplBody").innerHTML = "";
+    tplShowFinish();
+    return;
+  }
+  renderTpl();
+}
+
+/* —— 模板音频：独立 Audio 实例 + Bearer 拉取 blob 缓存 —— */
+function tplGetAudio(){
+  if (!tplAudio) tplAudio = new Audio();
+  return tplAudio;
+}
+function tplStopAudio(){
+  if (!tplAudio) return;
+  tplAudio.pause();
+  tplAudio.loop = false;
+  tplAudio.removeAttribute("src");
+  try{ tplAudio.load(); }catch(e){}
+}
+function tplPlayAudio(url, loop){
+  if (!url) return;
+  var a = tplGetAudio();
+  var key = "tpl:" + url;
+  var start = function(u){
+    a.loop = !!loop;
+    a.src = u;
+    var p = a.play(); if (p && p.catch) p.catch(function(){});
+  };
+  var cached = audioCache[key];
+  if (cached){ start(cached); return; }
+  fetchAudioBlob(url.replace(API, "")).then(function(resp){
+    if (!resp.ok) throw new Error("voice " + resp.status);
+    return resp.blob();
+  }).then(function(blob){
+    var u = URL.createObjectURL(blob);
+    audioCache[key] = u;
+    start(u);
+  }).catch(function(err){ console.error("模板音频加载失败:", err); });
+}
+
+/* —— 模板录音（独立状态，结构同 startSpeak/uploadSpeak）—— */
+function tplStopStream(){
+  if (tplSpeakState.stream){ tplSpeakState.stream.getTracks().forEach(function(t){ t.stop(); }); }
+  tplSpeakState.stream = null;
+}
+function tplClearTimer(){
+  if (tplSpeakState.timer){ clearTimeout(tplSpeakState.timer); tplSpeakState.timer = null; }
+}
+function tplResetSpeak(cancel){
+  tplClearTimer();
+  if (cancel) tplSpeakState.cancel = true;
+  if (tplSpeakState.rec && tplSpeakState.rec.state === "recording"){
+    try { tplSpeakState.rec.stop(); } catch(e){}
+  }
+  tplStopStream();
+  tplSpeakState.rec = null; tplSpeakState.chunks = []; tplSpeakState.busy = false;
+  var b = $("tplSpeakBtn");
+  if (b){ b.disabled = false; b.classList.remove("rec"); }
+}
+function tplShowSpeakErr(msg){
+  var box = $("tplSpeakFb");
+  if (!box) return;
+  box.innerHTML = '<div class="speak-verdict bad">&#10007; ' + escSpeak(msg) + '</div>';
+  box.style.display = "block";
+}
+async function tplStartSpeak(maxSec){
+  var b = $("tplSpeakBtn");
+  tplSpeakState.busy = true;
+  tplSpeakState.cancel = false;
+  var fb = $("tplSpeakFb");
+  if (fb) fb.style.display = "none";
+  if (b){ b.disabled = true; b.innerHTML = "正在请求麦克风…"; }
+  var stream;
+  try { stream = await gumWithTimeout({audio: true}, 10000); }
+  catch(e){
+    console.error("getUserMedia 失败:", e);
+    tplSpeakState.busy = false;
+    if (b){ b.disabled = false; b.innerHTML = "&#127908; 开始背诵"; }
+    if (e && e.message === "gum_timeout") tplShowSpeakErr("麦克风无响应：请检查麦克风是否被其他应用占用或未连接，然后重试");
+    else if (e && (e.name === "NotAllowedError" || e.name === "SecurityError")) tplShowSpeakErr("麦克风权限被拒绝：请在浏览器地址栏/设置中允许本站使用麦克风后重试");
+    else tplShowSpeakErr("无法使用麦克风：" + (e && e.name ? e.name : "设备不可用"));
+    return;
+  }
+  tplSpeakState.stream = stream;
+  var mime = "", rec;
+  try {
+    if (!window.MediaRecorder) throw new Error("no_mediarecorder");
+    if (MediaRecorder.isTypeSupported("audio/webm")) mime = "audio/webm";
+    else if (MediaRecorder.isTypeSupported("audio/mp4")) mime = "audio/mp4";
+    rec = new MediaRecorder(stream, mime ? {mimeType: mime} : undefined);
+    rec.start();
+  } catch(e){
+    console.error("录音初始化失败:", e);
+    tplSpeakState.busy = false; tplStopStream();
+    if (b){ b.disabled = false; b.innerHTML = "&#127908; 开始背诵"; }
+    tplShowSpeakErr(e.message === "no_mediarecorder" ? "当前浏览器不支持录音（MediaRecorder）" : "启动录音失败：" + (e.name || e.message));
+    return;
+  }
+  tplSpeakState.rec = rec; tplSpeakState.chunks = [];
+  rec.ondataavailable = function(e){ if (e.data && e.data.size) tplSpeakState.chunks.push(e.data); };
+  rec.onstop = function(){
+    tplClearTimer();
+    tplStopStream();
+    if (tplSpeakState.cancel){
+      tplSpeakState.cancel = false;
+      tplSpeakState.chunks = [];
+      return;
+    }
+    if (!tplSpeakState.chunks.length){
+      var bb = $("tplSpeakBtn");
+      if (bb){ bb.disabled = false; bb.classList.remove("rec"); bb.innerHTML = "&#127908; 开始背诵"; }
+      tplShowSpeakErr("未采集到录音内容，请再点击一次重试");
+      return;
+    }
+    tplUploadSpeak(rec.mimeType || mime);
+  };
+  tplSpeakState.busy = false;
+  if (b){ b.disabled = false; b.classList.add("rec"); b.innerHTML = "&#9209; 停止并评分"; }
+  var fb2 = $("tplSpeakFb");
+  if (fb2){
+    fb2.innerHTML = '<div class="speak-verdict speak-rec">&#9679; 正在录音，请开始背诵'
+      + '<span class="speak-score">最长 ' + maxSec + ' 秒自动评分，也可再点按钮提前结束</span></div>';
+    fb2.style.display = "block";
+  }
+  tplClearTimer();
+  tplSpeakState.timer = setTimeout(function(){
+    if (tplSpeakState.rec && tplSpeakState.rec.state === "recording"){
+      try { tplSpeakState.rec.stop(); } catch(e2){}
+    }
+  }, maxSec * 1000);
+}
+function tplScoringItem(){
+  var sec = tplCurSection(), i;
+  if (!sec || tplScoringId == null) return null;
+  for (i = 0; i < sec.items.length; i++){
+    if (String(sec.items[i].word_id) === String(tplScoringId)) return sec.items[i];
+  }
+  return null;
+}
+/* 背诵口径：[占位符]是填空槽，背诵时跳过；斜杠选项全部背出（斜杠→空格）。
+   与 scripts/seed_di_templates.py 的 recite_target 保持一致（音频按此生成）。 */
+function tplTarget(s){
+  return String(s).replace(/\[[^\]]*\]/g, " ").replace(/\s*\/\s*/g, " ")
+    .replace(/\s+/g, " ").trim().replace(/\s+([.,;!?])/g, "$1");
+}
+function tplCurTarget(){
+  var sec = tplCurSection();
+  if (!sec) return "";
+  if (TPL.mode === "full"){
+    return sec.items.map(function(it){ return tplTarget(it.sentence); }).join(" ");
+  }
+  var it = tplScoringItem();
+  return it ? tplTarget(it.sentence) : "";
+}
+async function tplUploadSpeak(mime){
+  var b = $("tplSpeakBtn");
+  if (b){ b.disabled = true; b.classList.remove("rec"); b.innerHTML = "评分中…"; }
+  var blob = new Blob(tplSpeakState.chunks, {type: mime || "audio/webm"});
+  var ext = (mime || "").indexOf("mp4") >= 0 ? "mp4" : "webm";
+  var fd = new FormData();
+  fd.append("audio", blob, "recording." + ext);
+  fd.append("target", tplCurTarget());
+  try {
+    /* 整篇评分可能耗时约 2 分钟：authFetchRaw 无超时限制，耐心等待 */
+    var resp = await authFetchRaw("/speech/score", {method: "POST", body: fd});
+    var j = await resp.json().catch(function(){ return {}; });
+    if (!resp.ok || !j.ok){
+      var msg = j.error || j.detail || ("HTTP " + resp.status);
+      if (resp.status === 503) msg = "识别服务暂不可用（未启动或模型加载中），请稍后再试";
+      tplShowSpeakErr("评分失败：" + msg);
+      if (b){ b.disabled = false; b.innerHTML = "&#127908; 开始背诵"; }
+      return;
+    }
+    if (TPL && TPL.mode === "full"){
+      tplRenderScore(j);   /* 整篇为辅助练习：只显示逐词芯片 + 命中率，不计入提交结果 */
+      if (b){ b.disabled = false; b.innerHTML = "&#127908; 开始整篇背诵"; }
+      return;
+    }
+    tplApplyJudge(j);
+  } catch(e){
+    tplShowSpeakErr("评分服务不可达，请确认 ASR 服务已启动后重试");
+    if (b){ b.disabled = false; b.innerHTML = "&#127908; 开始背诵"; }
+  }
+}
+function tplRenderScore(j){
+  var box = $("tplSpeakFb");
+  if (!box) return;
+  var html = '<div class="speak-verdict ' + (j.pass ? "ok" : "bad") + '">'
+    + (j.pass ? "&#10003; 背对了" : "&#10007; 再试试")
+    + ' <span class="speak-score">命中 ' + Math.round((j.score || 0) * 100) + '%</span></div>';
+  html += '<div class="speak-target">' + (j.details || []).map(function(d){
+    var cls = d.status === "ok" ? "w-ok" : (d.status === "ignored_article" ? "w-art" : "w-bad");
+    return '<span class="sw ' + cls + '">' + escSpeak(d.word) + '</span>';
+  }).join("") + '</div>';
+  html += '<div class="speak-heard">识别为：' + (escSpeak(j.recognized) || "（未识别到内容）") + '</div>';
+  box.innerHTML = html;
+  box.style.display = "block";
+}
+function tplApplyJudge(j){
+  var item = tplScoringItem();
+  var b = $("tplSpeakBtn");
+  if (!item){
+    if (b){ b.disabled = false; b.classList.remove("rec"); b.innerHTML = "&#127908; 开始背诵"; }
+    return;
+  }
+  var r = TPL.records[item.word_id];
+  r.attempts += 1;
+  if (j.pass){
+    r.judged = true; r.pass = true; r.need = 0;
+    tplCurItemId = null;
+    saveTpl();
+    tplRenderScore(j);
+    if (b){ b.disabled = true; b.classList.remove("rec"); b.innerHTML = "&#10003; 背对了"; }
+    tplClearAdvance();
+    tplUi.advanceTimer = setTimeout(function(){
+      tplUi.advanceTimer = null;
+      renderTpl();
+    }, 800);
+  } else {
+    r.errors.push(j.recognized || "(未识别)");
+    r.need = 1;
+    tplCurItemId = item.word_id;
+    saveTpl();
+    tplRenderScore(j);
+    tplUpdateActions();
+    tplRenderProgress(tplCurSection(), tplRenderedRetry);
+    if (b){ b.disabled = false; b.classList.remove("rec"); b.innerHTML = "&#127908; 开始背诵"; }
+  }
+}
+
+/* —— 进度条 —— */
+function tplRenderProgress(sec, inRetry){
+  if (!sec || !sec.items || !sec.items.length) return;
+  if (inRetry){
+    if (!TPL.retryTotals) TPL.retryTotals = {};
+    var retryN = tplRetryList(sec).length;
+    if (TPL.retryTotals[TPL.secIdx] == null || TPL.retryTotals[TPL.secIdx] < retryN){
+      TPL.retryTotals[TPL.secIdx] = retryN;
+    }
+    var totR = TPL.retryTotals[TPL.secIdx], doneR = totR - retryN;
+    $("tplFill").style.width = (totR === 0 ? 100 : doneR / totR * 100) + "%";
+    $("tplProg").textContent = "错句重练 " + doneR + " / " + totR;
+  } else {
+    var freshN = tplFreshList(sec).length;
+    var doneN = sec.items.length - freshN;
+    $("tplFill").style.width = (sec.items.length === 0 ? 0 : doneN / sec.items.length * 100) + "%";
+    $("tplProg").textContent = "第 1 轮 " + doneN + " / " + sec.items.length;
+  }
+  $("tplRoundTag").textContent = sec.name;
+}
+
+/* —— 状态推导 —— */
+function tplFreshList(sec){
+  var out = [];
+  sec.items.forEach(function(it){
+    var r = TPL.records[it.word_id];
+    if (r && !r.judged && r.need === 0) out.push(it);
+  });
+  return out;
+}
+function tplRetryList(sec){
+  var out = [];
+  sec.items.forEach(function(it){
+    var r = TPL.records[it.word_id];
+    if (r && r.need > 0) out.push(it);
+  });
+  return out;
+}
+function tplSecDone(sec){
+  var its = sec.items || [];
+  return its.every(function(it){
+    var r = TPL.records[it.word_id];
+    return !!(r && r.judged && r.need === 0);
+  });
+}
+function tplSentenceCurrent(sec){
+  var i, it, r;
+  if (tplCurItemId != null){
+    for (i = 0; i < sec.items.length; i++){
+      if (String(sec.items[i].word_id) === String(tplCurItemId)){
+        it = sec.items[i]; r = TPL.records[it.word_id];
+        if (r && !r.judged && r.need > 0) return {item: it, phase: "work"};
+        break;
+      }
+    }
+    tplCurItemId = null;
+  }
+  var fresh = tplFreshList(sec);
+  if (fresh.length) return {item: fresh[0], phase: "first"};
+  var retry = tplRetryList(sec);
+  if (retry.length) return {item: retry[0], phase: "retry"};
+  return null;
+}
+
+/* —— 渲染 —— */
+function renderTpl(){
+  if (!TPL) return;
+  tplClearAdvance();
+  renderTplSecTabs();
+  updateTplModeUI();
+  var allDone = TPL.sections.length > 0 && TPL.sections.every(tplSecDone);
+  TPL.done = allDone;
+  if (allDone){
+    $("tplBar").style.display = "none";
+    $("tplBody").innerHTML = "";
+    tplShowFinish();
+    saveTpl();
+    return;
+  }
+  $("tplFinish").style.display = "none";
+  $("tplBar").style.display = (TPL.mode === "sentence") ? "" : "none";
+  if (TPL.mode === "sentence") renderTplSentence();
+  else if (TPL.mode === "full") renderTplFull();
+  else renderTplEar();
+}
+function renderTplSecTabs(){
+  var box = $("tplSecTabs"); box.innerHTML = "";
+  TPL.sections.forEach(function(sec, i){
+    var b = document.createElement("button");
+    b.className = "tpl-tab" + (i === TPL.secIdx ? " active" : "");
+    b.innerHTML = esc(sec.name) + (tplSecDone(sec) ? '<span class="tpl-tick">&#10003;</span>' : "");
+    b.addEventListener("click", function(){
+      if (!TPL || i === TPL.secIdx) return;
+      tplClearAdvance();
+      tplStopAudio(); tplResetSpeak(true);
+      tplEarCur = null; tplEarTag = "";
+      tplCurItemId = null; tplUi.revealedId = null;
+      TPL.secIdx = i;
+      saveTpl();
+      renderTpl();
+    });
+    box.appendChild(b);
+  });
+}
+function updateTplModeUI(){
+  var btns = $("tplModeTabs").children, i;
+  for (i = 0; i < btns.length; i++){
+    btns[i].classList.toggle("active", btns[i].getAttribute("data-tplmode") === TPL.mode);
+  }
+}
+
+/* —— 逐句背诵 —— */
+function renderTplSentence(){
+  var box = $("tplBody"); box.innerHTML = "";
+  var sec = tplCurSection();
+  if (!sec || !sec.items || !sec.items.length){
+    $("tplBar").style.display = "none";
+    box.innerHTML = '<div class="wl-empty">该套暂无模板句</div>';
+    return;
+  }
+  var info = tplSentenceCurrent(sec);
+  if (!info){
+    /* 本套完成（尚有其它套未做完） */
+    $("tplFill").style.width = "100%";
+    $("tplProg").textContent = sec.name + " 已完成";
+    $("tplRoundTag").textContent = "";
+    var isLast = TPL.secIdx >= TPL.sections.length - 1;
+    var d0 = document.createElement("div"); d0.className = "card";
+    d0.innerHTML = '<div class="tpl-sec-done"><b>&#10003; 本套完成</b><span>' + esc(sec.name) + ' 全部句子已背完</span></div>' +
+      (isLast ? '' : '<div class="row"><button class="btn primary" id="tplBtnNextSec">下一套 &#8594;</button></div>');
+    box.appendChild(d0);
+    if (!isLast){
+      $("tplBtnNextSec").addEventListener("click", function(){
+        tplStopAudio(); tplResetSpeak(true);
+        tplEarCur = null; tplEarTag = "";
+        tplUi.revealedId = null;
+        TPL.secIdx += 1;
+        saveTpl();
+        renderTpl();
+      });
+    }
+    return;
+  }
+  var item = info.item, r = TPL.records[item.word_id];
+  var inRetry = info.phase === "retry";
+  tplRenderedRetry = inRetry;
+  tplRenderProgress(sec, inRetry);
+  /* 当前句卡片：只显示 cue 指示词，不显示英文原句 */
+  var card = document.createElement("div"); card.className = "card";
+  card.innerHTML =
+    '<div class="badge">' + (inRetry ? "错句重练" : "第 1 轮") + '</div>' +
+    '<div class="tpl-cue"><span class="lbl">指示词</span>' + esc(item.cue || "") + '</div>' +
+    '<div class="tpl-hint">看指示词，说出这句模板</div>' +
+    '<div class="speak-area">' +
+      '<button class="speak-btn big" id="tplSpeakBtn" type="button">&#127908; 开始背诵</button>' +
+      (item.audio_url ? ' <button class="tpl-mini-play" id="tplItemPlay" type="button">&#9654; 听本句</button>' : '') +
+    '</div>' +
+    '<div class="speak-fb" id="tplSpeakFb" style="display:none"></div>' +
+    '<div class="row" id="tplActRow">' +
+      '<button class="btn ghost" id="tplBtnAgain" style="display:none">再试一次</button>' +
+      '<button class="btn ghost" id="tplBtnReveal" style="display:none">看原句</button>' +
+      '<button class="btn ghost" id="tplBtnPass" style="display:none" title="跳过这句，今天不再出现">Pass 跳过</button>' +
+      '<button class="btn ghost" id="tplBtnSkipNext" style="display:none" title="先背下一句，本句留到错句重练">下一句</button>' +
+    '</div>' +
+    '<div class="tpl-reveal" id="tplRevealBox" style="display:none"><span class="lbl">原句</span>' + esc(item.sentence) +
+      (item.audio_url ? ' <button class="tpl-mini-play" id="tplRevealPlay" type="button">&#9654; 播放</button>' : '') +
+    '</div>';
+  box.appendChild(card);
+  $("tplSpeakBtn").addEventListener("click", function(){
+    if (tplSpeakState.busy) return;
+    if (tplSpeakState.rec && tplSpeakState.rec.state === "recording"){
+      try { tplSpeakState.rec.stop(); } catch(e){}
+      return;
+    }
+    tplScoringId = item.word_id;
+    tplStartSpeak(TPL_SENT_MAX);
+  });
+  if ($("tplItemPlay")){
+    $("tplItemPlay").addEventListener("click", function(){ tplPlayAudio(item.audio_url, false); });
+  }
+  $("tplBtnAgain").addEventListener("click", function(){
+    if (tplSpeakState.busy) return;
+    if (tplSpeakState.rec && tplSpeakState.rec.state === "recording") return;
+    var fb3 = $("tplSpeakFb"); if (fb3) fb3.style.display = "none";
+    tplScoringId = item.word_id;
+    tplStartSpeak(TPL_SENT_MAX);
+  });
+  $("tplBtnReveal").addEventListener("click", function(){
+    tplUi.revealedId = item.word_id;
+    tplUpdateActions();
+  });
+  if ($("tplRevealPlay")){
+    $("tplRevealPlay").addEventListener("click", function(){ tplPlayAudio(item.audio_url, false); });
+  }
+  $("tplBtnPass").addEventListener("click", function(){
+    /* Pass 跳过：保留 errors（提交时仍算需重练），今天不再出现 */
+    var rr = TPL.records[item.word_id];
+    rr.judged = true; rr.pass = true; rr.skip = true; rr.need = 0;
+    tplCurItemId = null; tplUi.revealedId = null;
+    saveTpl();
+    renderTpl();
+  });
+  $("tplBtnSkipNext").addEventListener("click", function(){
+    tplCurItemId = null; tplUi.revealedId = null;
+    tplStopAudio();
+    renderTpl();
+  });
+  tplUpdateActions();
+}
+function tplUpdateActions(){
+  var sec = tplCurSection();
+  if (!sec) return;
+  var info = tplSentenceCurrent(sec);
+  if (!info) return;
+  var item = info.item, r = TPL.records[item.word_id];
+  var revealed = tplUi.revealedId === item.word_id;
+  var unresolved = !!r && r.need > 0 && !r.judged;
+  var inRetry = info.phase === "retry";
+  $("tplBtnAgain").style.display = unresolved ? "" : "none";
+  $("tplBtnReveal").style.display = (unresolved && !revealed) ? "" : "none";
+  $("tplBtnPass").style.display = (unresolved && (revealed || inRetry)) ? "" : "none";
+  $("tplBtnSkipNext").style.display = (unresolved && !inRetry) ? "" : "none";
+  $("tplRevealBox").style.display = revealed ? "" : "none";
+}
+
+/* —— 整篇背诵（辅助练习，不计入提交结果）—— */
+function renderTplFull(){
+  var box = $("tplBody"); box.innerHTML = "";
+  var sec = tplCurSection();
+  if (!sec || !sec.items || !sec.items.length){
+    box.innerHTML = '<div class="wl-empty">该套暂无模板句</div>';
+    return;
+  }
+  var rows = "", i, it;
+  for (i = 0; i < sec.items.length; i++){
+    it = sec.items[i];
+    rows += '<div class="tpl-cue-row"><span class="tpl-cue-n">' + (i + 1) + '.</span><span class="tpl-cue-t">' + esc(it.cue || "") + '</span>' +
+      (it.audio_url ? '<button class="tpl-mini-play" data-i="' + i + '">&#9654;</button>' : '') + '</div>';
+  }
+  var self = TPL.selfCheck ? TPL.selfCheck[TPL.secIdx] : null;
+  var card = document.createElement("div"); card.className = "card";
+  card.innerHTML =
+    '<div class="badge">整篇背诵 · ' + esc(sec.name) + '</div>' +
+    '<div class="tpl-hint">按指示词顺序背出整篇（辅助练习，不计入今日结果；录音最长 ' + TPL_FULL_MAX + ' 秒）</div>' +
+    '<div class="tpl-cue-list">' + rows + '</div>' +
+    '<div class="speak-area">' +
+      '<button class="speak-btn big" id="tplSpeakBtn" type="button">&#127908; 开始整篇背诵</button>' +
+      (sec.audio_url ? ' <button class="tpl-mini-play" id="tplFullPlay" type="button">&#9654; 播放整篇音频</button>' : '') +
+    '</div>' +
+    '<div class="speak-fb" id="tplSpeakFb" style="display:none"></div>' +
+    '<div class="row">' +
+      '<button class="btn ghost" id="tplSelfOk">&#10003; 我背对了</button>' +
+      '<button class="btn ghost" id="tplSelfNo">&#10007; 没背住</button>' +
+    '</div>' +
+    '<div class="tpl-self-msg" id="tplSelfMsg">' + (self == null ? "" : (self ? "已记录自查：背对了" : "已记录自查：没背住")) + '</div>';
+  box.appendChild(card);
+  var minis = card.querySelectorAll(".tpl-cue-row .tpl-mini-play");
+  Array.prototype.forEach.call(minis, function(mb){
+    mb.addEventListener("click", function(){
+      var idx2 = parseInt(mb.getAttribute("data-i"), 10);
+      var it2 = sec.items[idx2];
+      if (it2 && it2.audio_url) tplPlayAudio(it2.audio_url, false);
+    });
+  });
+  $("tplSpeakBtn").addEventListener("click", function(){
+    if (tplSpeakState.busy) return;
+    if (tplSpeakState.rec && tplSpeakState.rec.state === "recording"){
+      try { tplSpeakState.rec.stop(); } catch(e){}
+      return;
+    }
+    tplScoringId = null;
+    tplStartSpeak(TPL_FULL_MAX);
+  });
+  if ($("tplFullPlay")){
+    $("tplFullPlay").addEventListener("click", function(){ tplPlayAudio(sec.audio_url, false); });
+  }
+  $("tplSelfOk").addEventListener("click", function(){ tplSetSelfCheck(true); });
+  $("tplSelfNo").addEventListener("click", function(){ tplSetSelfCheck(false); });
+}
+function tplSetSelfCheck(ok){
+  if (!TPL.selfCheck) TPL.selfCheck = {};
+  TPL.selfCheck[TPL.secIdx] = ok;
+  saveTpl();
+  var m = $("tplSelfMsg");
+  if (m) m.textContent = ok ? "已记录自查：背对了" : "已记录自查：没背住";
+}
+
+/* —— 磨耳朵 —— */
+function renderTplEar(){
+  var box = $("tplBody"); box.innerHTML = "";
+  var sec = tplCurSection();
+  if (!sec || !sec.items || !sec.items.length){
+    box.innerHTML = '<div class="wl-empty">该套暂无模板句</div>';
+    return;
+  }
+  var card = document.createElement("div"); card.className = "card";
+  card.innerHTML =
+    '<div class="badge">磨耳朵 · ' + esc(sec.name) + '</div>' +
+    '<div class="mode-switch" id="tplEarSwitch">' +
+      '<button class="mode-btn' + (tplEarMode === "full" ? " active" : "") + '" data-ear="full">整篇循环</button>' +
+      '<button class="mode-btn' + (tplEarMode === "single" ? " active" : "") + '" data-ear="single">单句循环</button>' +
+    '</div>' +
+    '<div id="tplEarBody"></div>';
+  box.appendChild(card);
+  $("tplEarSwitch").addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest(".mode-btn") : null;
+    if (!btn) return;
+    var m = btn.getAttribute("data-ear");
+    if (m === tplEarMode) return;
+    tplEarMode = m;
+    tplStopAudio();
+    tplEarCur = null; tplEarTag = "";
+    renderTplEar();
+  });
+  renderTplEarBody();
+}
+function renderTplEarBody(){
+  var body = $("tplEarBody");
+  if (!body) return;
+  var sec = tplCurSection();
+  if (!sec) return;
+  body.innerHTML = "";
+  if (tplEarMode === "full"){
+    if (!sec.audio_url){
+      body.innerHTML = '<div class="tpl-hint">本套暂无整篇音频</div>';
+      return;
+    }
+    var playing = tplEarTag === "full" && tplAudio && !tplAudio.paused;
+    var d = document.createElement("div");
+    d.style.textAlign = "center";
+    d.innerHTML = '<button class="btn primary" id="tplEarFullBtn" style="flex:none;padding:10px 30px">' +
+      (playing ? '&#9208; 暂停' : '&#9654; 播放整篇循环') + '</button>' +
+      '<div class="tpl-hint">循环播放当前套的整篇音频</div>';
+    body.appendChild(d);
+    $("tplEarFullBtn").addEventListener("click", function(){
+      if (tplEarTag === "full" && tplAudio && !tplAudio.paused){
+        tplAudio.pause();
+        $("tplEarFullBtn").innerHTML = '&#9654; 继续播放';
+      } else {
+        tplEarCur = null; tplEarTag = "full";
+        tplPlayAudio(sec.audio_url, true);
+        $("tplEarFullBtn").innerHTML = '&#9208; 暂停';
+      }
+    });
+    return;
+  }
+  var wrap = document.createElement("div");
+  sec.items.forEach(function(it, i){
+    var row = document.createElement("div");
+    var active = tplEarCur != null && String(tplEarCur) === String(it.word_id);
+    row.className = "tpl-ear-row" + (active ? " active" : "");
+    row.innerHTML = '<span class="tpl-ear-cue">' + (i + 1) + '. ' + esc(it.cue || "") + '</span>' +
+      (it.audio_url ? '<button class="tpl-mini-play">' + (active ? '&#9208; 停止' : '&#9654; 循环') + '</button>' : '<span class="tpl-noaudio">无音频</span>');
+    if (it.audio_url){
+      row.children[1].addEventListener("click", function(){
+        if (active){
+          tplStopAudio();
+          tplEarCur = null; tplEarTag = "";
+        } else {
+          tplStopAudio();
+          tplEarCur = it.word_id; tplEarTag = "single";
+          tplPlayAudio(it.audio_url, true);
+        }
+        renderTplEarBody();
+      });
+    }
+    wrap.appendChild(row);
+  });
+  var stop = document.createElement("button");
+  stop.className = "btn ghost";
+  stop.style.marginTop = "12px";
+  stop.innerHTML = '&#9209; 停止';
+  stop.addEventListener("click", function(){
+    tplStopAudio();
+    tplEarCur = null; tplEarTag = "";
+    renderTplEarBody();
+  });
+  wrap.appendChild(stop);
+  body.appendChild(wrap);
+}
+
+/* —— 完成与提交 —— */
+function tplLocalSummary(){
+  var total = 0, one = 0;
+  TPL.sections.forEach(function(sec){
+    (sec.items || []).forEach(function(it){
+      total += 1;
+      var r = TPL.records[it.word_id];
+      if (!r || r.errors.length === 0) one += 1;
+    });
+  });
+  return {total: total, one_shot: one, retry: total - one};
+}
+function tplShowFinish(){
+  var sm = (TPL.submitted && tplServerSummary) ? tplServerSummary : tplLocalSummary();
+  $("tplFTotal").textContent = sm.total == null ? "—" : sm.total;
+  $("tplFOne").textContent = sm.one_shot == null ? "—" : sm.one_shot;
+  $("tplFRetry").textContent = sm.retry == null ? "—" : sm.retry;
+  var btn = $("btnTplSubmit"), msg = $("tplSubmitMsg");
+  if (TPL.submitted){
+    if (tplServerSummary){
+      btn.style.display = "none";
+      msg.textContent = "今日已背 ✓";
+    } else {
+      btn.style.display = ""; btn.disabled = true;
+      btn.textContent = "已提交 ✓ · 今日已背";
+      msg.textContent = "";
+    }
+  } else {
+    btn.style.display = ""; btn.disabled = false;
+    btn.textContent = "提交今日结果";
+    msg.textContent = "";
+  }
+  $("tplFinish").style.display = "";
+}
+$("btnTplSubmit").addEventListener("click", function(){
+  if (!TPL) return;
+  var btn = this;
+  btn.disabled = true; btn.textContent = "提交中…";
+  var results = [];
+  TPL.sections.forEach(function(sec){
+    (sec.items || []).forEach(function(it){
+      var r = TPL.records[it.word_id] || {attempts: 0, errors: []};
+      results.push({word_id: it.word_id, attempts: r.attempts, errors: r.errors, one_shot: r.errors.length === 0});
+    });
+  });
+  var startedAt = TPL.startedAt || Date.now();
+  var dur = Math.max(0, Math.round((Date.now() - startedAt)/1000));
+  if (dur > 10800 && !confirm("本次计时超过 3 小时（可能含中断/隔夜），仍按此时长提交？")){
+    btn.disabled = false; btn.textContent = "提交今日结果"; return;
+  }
+  authFetch("/templates/today/submit", {
+    method: "POST",
+    body: JSON.stringify({date: TPL.date, wordlist_id: CUR_WL.id, results: results,
+      started_at: new Date(startedAt).toISOString(), duration_sec: dur})
+  }).then(function(){
+    localStorage.setItem(tplKey() + "_submitted", "1");
+    TPL.submitted = true;
+    saveTpl();
+    btn.textContent = "已提交 ✓ · 今日已背";
+    if (CUR_WL){ CUR_WL.today_done = true; setDashMode(true); }
+  }).catch(function(e){
+    btn.disabled = false; btn.textContent = "提交今日结果";
+    alert("提交失败：" + e.message);
+  });
+});
+$("btnTplRestart").addEventListener("click", function(){
+  if (!TPL) return;
+  if (!confirm("确定重新开始今日？将清空今天的模板背诵记录，可重新背诵并再次提交。")) return;
+  localStorage.removeItem(tplKey());
+  localStorage.removeItem(tplKey() + "_submitted");
+  tplClearAdvance();
+  tplStopAudio(); tplResetSpeak(true);
+  tplEarCur = null; tplEarTag = "";
+  tplCurItemId = null; tplScoringId = null;
+  tplUi.revealedId = null;
+  tplServerSummary = null;
+  var fresh = freshTpl({date: TPL.date, sections: TPL.sections});
+  fresh.mode = TPL.mode;
+  fresh.secIdx = TPL.secIdx;
+  TPL = fresh;
+  saveTpl();
+  renderTpl();
+  if (CUR_WL){ CUR_WL.today_done = false; setDashMode(true); }
+});
+$("btnTplBack").addEventListener("click", function(){
+  tplClearAdvance();
+  tplStopAudio(); tplResetSpeak(true);
+  tplEarCur = null; tplEarTag = "";
+  showLists();
+});
+$("tplModeTabs").addEventListener("click", function(e){
+  var btn = e.target.closest ? e.target.closest(".mode-btn") : null;
+  if (!btn || !TPL) return;
+  var m = btn.getAttribute("data-tplmode");
+  if (m === TPL.mode) return;
+  tplClearAdvance();
+  tplStopAudio(); tplResetSpeak(true);
+  tplEarCur = null; tplEarTag = "";
+  tplCurItemId = null; tplUi.revealedId = null;
+  TPL.mode = m;
+  saveTpl();
+  renderTpl();
+});
 
 /* ================= 答对例句：内联显示在卡片内 + 播放例句发音 ================= */
 var exPlayer = null;
@@ -1600,6 +2910,7 @@ function showAdmin(){
   document.body.classList.add("lists-mode");
   $("listsView").style.display = "none";
   $("practiceView").style.display = "none";
+  $("templateView").style.display = "none";
   $("adminView").style.display = "";
   var grid = $("adminGrid");
   grid.innerHTML = '<div class="wl-empty">加载中…</div>';
@@ -1707,6 +3018,7 @@ $("btnAdminBack").addEventListener("click", showLists);
 
 /* ================= 启动 ================= */
 function bootApp(){
+  loadSpellingMap();
   authFetch("/auth/me").then(function(me){
     UID = String(me.id);
     IS_ADMIN = !!me.is_admin;

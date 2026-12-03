@@ -163,6 +163,7 @@ def test_today_includes_examples(client):
         db.get(Word, wid).example_cn = "这个词块有例句。"
         db.get(Word, wid).example_audio = "abcdef012345.mp3"
         db.get(Word, nid).ex = None
+        db.get(Word, nid).example_audio = None
         db.commit()
 
     items = {it["correct"]: it for it in

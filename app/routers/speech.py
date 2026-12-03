@@ -15,7 +15,7 @@ from ..services import speech_match
 router = APIRouter(prefix="/speech", tags=["speech"])
 
 MAX_UPLOAD_BYTES = 10 * 1024 * 1024
-ASR_TIMEOUT = 90.0  # 首次请求含模型懒加载，放宽超时
+ASR_TIMEOUT = 180.0  # 首次请求含模型懒加载；整篇背诵长录音转写也需放宽
 
 
 @router.post("/score")

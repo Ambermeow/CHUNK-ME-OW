@@ -1,5 +1,5 @@
 """当日练习结果一次性写库（§2.3），规则与原 apply_results.py 一致。"""
-from datetime import date
+from datetime import date, datetime
 
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
@@ -9,7 +9,8 @@ from .ebbinghaus import _STAGE_ATTRS, word_status
 
 
 def apply_results(db: Session, user_id: int, wordlist_id: int, day: date,
-                  results: list) -> dict:
+                  results: list, started_at: datetime | None = None,
+                  duration_sec: int | None = None) -> dict:
     """results: [SubmitResult]。一遍过推进一档；有 errors 一律回 daily 清零。"""
     words = (
         db.query(Word)
@@ -44,6 +45,8 @@ def apply_results(db: Session, user_id: int, wordlist_id: int, day: date,
             db.flush()
 
         status_before = word_status(p)
+        if not p.started:
+            p.started_on = day          # 首次开始练习日（当天新词差额用）
         p.started = True
         if one_shot:
             p.last_done = day
@@ -87,6 +90,11 @@ def apply_results(db: Session, user_id: int, wordlist_id: int, day: date,
     session.total = len(results)
     session.one_shot = one_shot_cnt
     session.retry = len(results) - one_shot_cnt
+    # 计时：保留首次 started_at（续练/重复提交不重置），duration 取最新
+    if started_at is not None and session.started_at is None:
+        session.started_at = started_at
+    if duration_sec is not None:
+        session.duration_sec = duration_sec
 
     for word, r, one_shot, sb, sa in items_payload:
         db.add(SessionItem(

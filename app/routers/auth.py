@@ -1,9 +1,8 @@
 """注册 / 登录 / 刷新（§5、§8）。限速防爆破，密码不落明文。"""
-from datetime import date
-
 from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
 
+from ..config import practice_today
 from ..database import get_db
 from ..deps import check_auth_rate_limit, get_current_user
 from ..models import User, UserSettings, Wordlist
@@ -30,7 +29,7 @@ def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
     db.flush()
     db.add(UserSettings(user_id=user.id))
     db.add(Wordlist(user_id=user.id, name=DEFAULT_NAME, kind="custom",
-                    created_on=date.today()))
+                    created_on=practice_today()))
     db.commit()
     return _issue(user.id)
 

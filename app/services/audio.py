@@ -79,6 +79,33 @@ def ensure_audio(word: str) -> bool:
     return False
 
 
+def backfill_example_audio(word_ids: list[int]) -> None:
+    """后台任务：为指定词生成例句音频并回填 example_audio（幂等）。
+
+    导入返回后由 BackgroundTasks 调用，用独立会话（请求会话已关闭）；
+    已有 example_audio 或无例句的行跳过，失败不回填（可重跑脚本补缺）。
+    """
+    from ..database import SessionLocal
+    from ..models import Word
+
+    if not word_ids:
+        return
+    with SessionLocal() as db:
+        rows = (db.query(Word.id, Word.ex)
+                .filter(Word.id.in_(word_ids),
+                        Word.ex.is_not(None), Word.ex != "",
+                        Word.example_audio.is_(None) | (Word.example_audio == ""))
+                .all())
+        for wid, ex in rows:
+            t = ex.strip()
+            if not t:
+                continue
+            if ensure_audio(t):
+                db.query(Word).filter(Word.id == wid).update(
+                    {"example_audio": lib_name(t)})
+        db.commit()
+
+
 _FILENAME_RE = re.compile(r"^[0-9a-f]{12}\.mp3$")
 
 

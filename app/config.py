@@ -8,6 +8,7 @@
 import base64
 import os
 import secrets
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -64,3 +65,12 @@ INTERVALS = ["1", "2", "4", "7", "15"]
 MAX_REVIEW_PER_DAY = 40
 # 每日新词上限 N：环境变量为全局默认，词库可独立覆盖（wordlists.new_words_per_day）
 NEW_WORDS_PER_DAY = int(os.getenv("NEW_WORDS_PER_DAY", "20"))
+
+# 练习日界：每天 DAY_START_HOUR 点（默认凌晨 5 点）到次日同点算一天，
+# 凌晨熬夜完成的练习归属前一天。
+DAY_START_HOUR = int(os.getenv("DAY_START_HOUR", "5"))
+
+
+def practice_today() -> date:
+    """当前练习日：本地时间减去日界小时后取日期。"""
+    return (datetime.now() - timedelta(hours=DAY_START_HOUR)).date()

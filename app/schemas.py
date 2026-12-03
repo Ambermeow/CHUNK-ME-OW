@@ -1,5 +1,5 @@
 """Pydantic v2 严格校验所有入参（§8）。"""
-from datetime import date
+from datetime import date, datetime
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -55,6 +55,10 @@ class WordlistOut(BaseModel):
     mastered: int
     unstarted: int
     created_on: date
+    # 模板词库（kind="template"）专用展示字段
+    today_done: bool = False
+    streak: int = 0
+    section_count: int = 0
 
 
 class PresetOut(BaseModel):
@@ -93,6 +97,8 @@ class SubmitIn(BaseModel):
     date: date
     wordlist_id: int | None = None
     results: list[SubmitResult] = Field(min_length=1, max_length=MAX_SUBMIT_RESULTS)
+    started_at: datetime | None = None
+    duration_sec: int | None = Field(default=None, ge=0, le=86400)
 
 
 class SubmitOut(BaseModel):
@@ -182,3 +188,97 @@ class ImportOut(BaseModel):
     audio_ok: bool
     audio_failed: list[str]
     skipped: list[str]
+
+
+# ---- 模板背诵（每日固定全量复习，不走艾宾浩斯）----
+
+class TemplateSentenceItem(BaseModel):
+    word_id: int
+    sentence: str
+    cue: str          # 中文段落指示词（框架提示，非翻译）
+    audio_url: str
+
+
+class TemplateSectionOut(BaseModel):
+    name: str
+    audio_url: str = ""   # 整篇音频
+    items: list[TemplateSentenceItem]
+
+
+class TemplateTodayOut(BaseModel):
+    date: date
+    sections: list[TemplateSectionOut]
+    submitted_summary: dict | None = None
+
+
+class TemplateSubmitResult(BaseModel):
+    word_id: int
+    attempts: int = Field(ge=0, le=1000)
+    errors: list[str] = Field(default_factory=list, max_length=30)
+    one_shot: bool = False
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class TemplateSubmitIn(BaseModel):
+    date: date
+    wordlist_id: int
+    results: list[TemplateSubmitResult] = Field(
+        min_length=1, max_length=MAX_SUBMIT_RESULTS)
+    started_at: datetime | None = None
+    duration_sec: int | None = Field(default=None, ge=0, le=86400)
+
+
+class TemplateSubmitOut(BaseModel):
+    date: date
+    total: int
+    one_shot: int
+    retry: int
+
+
+# ---- 按天锻炼记录（学情洞察数据源）----
+
+class ExerciseIn(BaseModel):
+    date: date
+    type: str = Field(pattern="^(aerobic|anaerobic|mixed|none)$")
+    time_of_day: str | None = Field(default=None, pattern="^(morning|noon|evening)$")
+    duration_min: int | None = Field(default=None, ge=0, le=1440)
+    note: str | None = Field(default=None, max_length=255)
+    source: str = Field(default="logged", pattern="^(logged|recalled)$")
+
+
+class ExerciseOut(BaseModel):
+    date: date
+    type: str
+    time_of_day: str | None
+    duration_min: int | None
+    note: str | None
+    source: str
+
+
+class ExerciseBatchIn(BaseModel):
+    items: list[ExerciseIn] = Field(min_length=1, max_length=400)
+
+
+# ---- 学情洞察自定义卡片 ----
+
+class InsightCardIn(BaseModel):
+    title: str = Field(min_length=1, max_length=64)
+    dimension: str = Field(min_length=1, max_length=32)
+    metric: str = Field(min_length=1, max_length=32)
+    filters: dict | None = None
+    preset_key: str | None = Field(default=None, max_length=32)
+
+
+class InsightCardOut(BaseModel):
+    id: int
+    title: str
+    dimension: str
+    metric: str
+    filters: dict | None
+    sort: int
+    preset_key: str | None
+
+
+class InsightReorderIn(BaseModel):
+    ids: list[int] = Field(min_length=1, max_length=200)

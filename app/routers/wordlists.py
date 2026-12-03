@@ -2,10 +2,12 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from ..config import practice_today
 from ..database import get_db
 from ..deps import get_current_user
-from ..models import User, Word, Wordlist
+from ..models import PracticeSession, TemplateSection, User, Word, Wordlist
 from ..schemas import (PresetOut, WordlistCreate, WordlistOut, WordlistUpdate)
+from ..services import templates as tpl_svc
 from ..services import wordlists as wl_svc
 from ..services.ebbinghaus import _rows, effective_new_cap
 
@@ -13,6 +15,26 @@ router = APIRouter(prefix="/wordlists", tags=["wordlists"])
 
 
 def _to_out(db: Session, user_id: int, wl: Wordlist) -> WordlistOut:
+    if wl.kind == "template":
+        # 模板词库：展示句数/套数/今日是否已背/连续天数，无艾宾浩斯口径
+        today = practice_today()
+        total = (db.query(Word)
+                 .filter(Word.user_id == user_id, Word.wordlist_id == wl.id,
+                         Word.valid_flag.is_(True))
+                 .count())
+        section_count = (db.query(TemplateSection)
+                         .filter(TemplateSection.wordlist_id == wl.id).count())
+        today_done = (db.query(PracticeSession)
+                      .filter(PracticeSession.user_id == user_id,
+                              PracticeSession.wordlist_id == wl.id,
+                              PracticeSession.date == today)
+                      .first() is not None)
+        streak = tpl_svc.template_streak(db, user_id, wl.id, today)
+        return WordlistOut(id=wl.id, name=wl.name, kind=wl.kind,
+                           new_words_per_day=effective_new_cap(wl),
+                           total=total, mastered=0, unstarted=0,
+                           created_on=wl.created_on, today_done=today_done,
+                           streak=streak, section_count=section_count)
     total = mastered = unstarted = 0
     for _, p in _rows(db, user_id, wl.id):
         total += 1

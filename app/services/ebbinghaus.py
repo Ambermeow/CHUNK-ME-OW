@@ -50,17 +50,30 @@ def effective_new_cap(wordlist: Wordlist) -> int:
     return wordlist.new_words_per_day or NEW_WORDS_PER_DAY
 
 
+def new_started_on(db: Session, user_id: int, wordlist_id: int, due: date) -> int:
+    """due 当天首次开始练习的新词数（调整 N 时按差额补足当天名额）。"""
+    return (
+        db.query(WordProgress)
+        .join(Word, WordProgress.word_id == Word.id)
+        .filter(Word.user_id == user_id, Word.wordlist_id == wordlist_id,
+                Word.valid_flag.is_(True), WordProgress.started_on == due)
+        .count()
+    )
+
+
 def select_queue(db: Session, user_id: int, wordlist_id: int, due: date,
                  new_cap: int | None = None):
     """返回 (review_words, new_words)，均为 Word 对象列表。
 
     - 回炉词（phase=daily）优先全进；
     - 周期词按 last_done + 第一个未完成阶段间隔 <= due 判到期，补足到 40；
-    - 新词（started=false）独立名额取 N（词库配置，缺省环境变量），复习积压不得挤占。
+    - 新词（started=false）独立名额取 N（词库配置，缺省环境变量），复习积压不得挤占；
+    - N 调整当天生效：当天已首次开始的新词数占用名额，只补差额。
     """
     if new_cap is None:
         wl = db.get(Wordlist, wordlist_id)
         new_cap = effective_new_cap(wl) if wl else NEW_WORDS_PER_DAY
+    new_cap = max(0, new_cap - new_started_on(db, user_id, wordlist_id, due))
     daily: list[Word] = []
     cycle_due: list[Word] = []
     new_pool: list[Word] = []

@@ -45,12 +45,25 @@ class Wordlist(Base):
     created_on: Mapped[date] = mapped_column(Date, nullable=False)
 
 
+class TemplateSection(Base):
+    """模板词库的分节：1 section = 1 套完整模板（如 DI 模板）。"""
+    __tablename__ = "template_sections"
+    __table_args__ = (UniqueConstraint("wordlist_id", "name"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    wordlist_id: Mapped[int] = mapped_column(
+        ForeignKey("wordlists.id"), nullable=False, index=True)
+    name: Mapped[str] = mapped_column(String(64), nullable=False)
+    sort: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    audio: Mapped[str | None] = mapped_column(String(64))  # 整篇音频文件名
+
+
 class Word(Base):
     __tablename__ = "words"
-    __table_args__ = (UniqueConstraint("user_id", "wordlist_id", "word"),)
+    __table_args__ = (UniqueConstraint("user_id", "wordlist_id", "section_id", "word"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
     user_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), index=True)  # NULL = 预制词
     wordlist_id: Mapped[int] = mapped_column(ForeignKey("wordlists.id"), nullable=False, index=True)
+    section_id: Mapped[int | None] = mapped_column(ForeignKey("template_sections.id"))  # 模板句所属分节
     word: Mapped[str] = mapped_column(String(255), nullable=False)
     cn: Mapped[str | None] = mapped_column(String(512))
     ex: Mapped[str | None] = mapped_column(String(1024))
@@ -73,6 +86,7 @@ class WordProgress(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
     word_id: Mapped[int] = mapped_column(ForeignKey("words.id"), nullable=False)
     started: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    started_on: Mapped[date | None] = mapped_column(Date)        # 首次开始练习日（新词上限当天差额用）
     phase: Mapped[str | None] = mapped_column(String(8))          # 'cycle' | 'daily'
     cycle_start: Mapped[date | None] = mapped_column(Date)
     last_done: Mapped[date | None] = mapped_column(Date)
@@ -96,6 +110,8 @@ class PracticeSession(Base):
     total: Mapped[int] = mapped_column(Integer, default=0)
     one_shot: Mapped[int] = mapped_column(Integer, default=0)
     retry: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_sec: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
@@ -109,3 +125,32 @@ class SessionItem(Base):
     one_shot: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     status_before: Mapped[str | None] = mapped_column(String(8))
     status_after: Mapped[str | None] = mapped_column(String(8))
+
+
+class ExerciseLog(Base):
+    """按天体育锻炼记录（学情洞察用）。user_id + date 唯一。"""
+    __tablename__ = "exercise_log"
+    __table_args__ = (UniqueConstraint("user_id", "date"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    date: Mapped[date] = mapped_column(Date, nullable=False)
+    type: Mapped[str] = mapped_column(String(16), nullable=False)   # aerobic|anaerobic|mixed|none
+    time_of_day: Mapped[str | None] = mapped_column(String(8))      # morning|noon|evening
+    duration_min: Mapped[int | None] = mapped_column(Integer)
+    note: Mapped[str | None] = mapped_column(String(255))
+    source: Mapped[str] = mapped_column(String(8), default="logged", nullable=False)  # logged|recalled
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class InsightCard(Base):
+    """学情洞察自定义卡片：dimension × metric × filters，按 sort 排序。"""
+    __tablename__ = "insight_cards"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(64), nullable=False)
+    dimension: Mapped[str] = mapped_column(String(32), nullable=False)
+    metric: Mapped[str] = mapped_column(String(32), nullable=False)
+    filters: Mapped[dict | None] = mapped_column(JSON)   # {wordlist_id, start, end}
+    sort: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    preset_key: Mapped[str | None] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

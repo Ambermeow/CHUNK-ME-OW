@@ -4,6 +4,7 @@ from datetime import date, timedelta
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
+from ..config import practice_today
 from ..database import get_db
 from ..deps import get_current_user
 from ..models import PracticeSession, User
@@ -32,7 +33,7 @@ def _queue_items(db: Session, user_id: int, wordlist_id: int, due: date):
 def today(wordlist_id: int | None = Query(default=None),
           user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     wl = wl_svc.resolve(db, user.id, wordlist_id)
-    day = date.today()
+    day = practice_today()
     _, items = _queue_items(db, user.id, wl.id, day)
     session = (
         db.query(PracticeSession)
@@ -53,7 +54,9 @@ def today(wordlist_id: int | None = Query(default=None),
 def submit(body: SubmitIn, user: User = Depends(get_current_user),
            db: Session = Depends(get_db)):
     wl = wl_svc.resolve(db, user.id, body.wordlist_id)
-    summary = apply_results(db, user.id, wl.id, body.date, body.results)
+    summary = apply_results(db, user.id, wl.id, body.date, body.results,
+                            started_at=body.started_at,
+                            duration_sec=body.duration_sec)
     return SubmitOut(**summary)
 
 
@@ -62,7 +65,7 @@ def next_review(wordlist_id: int | None = Query(default=None),
                 user: User = Depends(get_current_user),
                 db: Session = Depends(get_db)):
     wl = wl_svc.resolve(db, user.id, wordlist_id)
-    tomorrow = date.today() + timedelta(days=1)
+    tomorrow = practice_today() + timedelta(days=1)
     queue, _ = _queue_items(db, user.id, wl.id, tomorrow)
     return NextOut(date=tomorrow, count=len(queue),
                    items=[{"word": w.word, "cn": w.cn or ""} for w in queue])
