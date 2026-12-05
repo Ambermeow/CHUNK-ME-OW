@@ -1,8 +1,8 @@
 """数据库 Schema（§4）。所有业务表带 user_id，查询强制过滤。"""
 from datetime import date, datetime, timezone
 
-from sqlalchemy import (JSON, Boolean, Date, DateTime, ForeignKey, Integer,
-                        String, UniqueConstraint, false, true)
+from sqlalchemy import (JSON, Boolean, Date, DateTime, Float, ForeignKey, Integer,
+                        String, Text, UniqueConstraint, false, true)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from .database import Base
@@ -154,3 +154,73 @@ class InsightCard(Base):
     sort: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
     preset_key: Mapped[str | None] = mapped_column(String(32))
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class Essay(Base):
+    """WE 范文：标题 + 分段正文（独立于 Word，艾宾浩斯按篇推进）。"""
+    __tablename__ = "essays"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    title: Mapped[str] = mapped_column(String(255), nullable=False)
+    prompt: Mapped[str | None] = mapped_column(Text)   # 对应 WE 题目（背诵 cue）
+    valid_flag: Mapped[bool] = mapped_column(
+        Boolean, default=True, nullable=False, server_default=true())
+    added_on: Mapped[date] = mapped_column(Date, nullable=False)
+
+
+class EssayParagraph(Base):
+    __tablename__ = "essay_paragraphs"
+    __table_args__ = (UniqueConstraint("essay_id", "sort"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    essay_id: Mapped[int] = mapped_column(ForeignKey("essays.id"), nullable=False, index=True)
+    sort: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    text: Mapped[str] = mapped_column(Text, nullable=False)
+
+
+class EssayProgress(Base):
+    """镜像 WordProgress 的艾宾浩斯阶段（按篇）。"""
+    __tablename__ = "essay_progress"
+    __table_args__ = (UniqueConstraint("user_id", "essay_id"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    essay_id: Mapped[int] = mapped_column(ForeignKey("essays.id"), nullable=False)
+    started: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    started_on: Mapped[date | None] = mapped_column(Date)
+    phase: Mapped[str | None] = mapped_column(String(8))
+    cycle_start: Mapped[date | None] = mapped_column(Date)
+    last_done: Mapped[date | None] = mapped_column(Date)
+    s1: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    s2: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    s4: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    s7: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    s15: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    mastered: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+
+
+class EssaySession(Base):
+    __tablename__ = "essay_sessions"
+    __table_args__ = (UniqueConstraint("user_id", "date"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False, index=True)
+    date: Mapped[date] = mapped_column(Date, nullable=False)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    one_shot: Mapped[int] = mapped_column(Integer, default=0)
+    retry: Mapped[int] = mapped_column(Integer, default=0)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_sec: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class EssaySessionItem(Base):
+    __tablename__ = "essay_session_items"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    session_id: Mapped[int] = mapped_column(ForeignKey("essay_sessions.id"), index=True)
+    essay_id: Mapped[int] = mapped_column(ForeignKey("essays.id"), nullable=False)
+    attempts: Mapped[int] = mapped_column(Integer, default=1)
+    one_shot: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
+    accuracy: Mapped[float] = mapped_column(Float, default=0.0)
+    status_before: Mapped[str | None] = mapped_column(String(8))
+    status_after: Mapped[str | None] = mapped_column(String(8))
+    started_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_sec: Mapped[int | None] = mapped_column(Integer)
+    detail: Mapped[dict | None] = mapped_column(JSON)   # 逐段 ops/acc/标记

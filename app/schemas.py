@@ -1,5 +1,6 @@
 """Pydantic v2 严格校验所有入参（§8）。"""
 from datetime import date, datetime
+import datetime as _dt
 
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
@@ -282,3 +283,77 @@ class InsightCardOut(BaseModel):
 
 class InsightReorderIn(BaseModel):
     ids: list[int] = Field(min_length=1, max_length=200)
+
+
+# ---- WE 范文背诵 ----
+
+class EssayIn(BaseModel):
+    title: str = Field(min_length=1, max_length=255)
+    prompt: str | None = Field(default=None, max_length=2000)
+    paragraphs: list[str] = Field(min_length=2, max_length=12)
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class EssayOut(BaseModel):
+    id: int
+    title: str
+    prompt: str | None
+    added_on: date
+    status: str
+    paragraphs: int
+
+
+class EssayDetailOut(BaseModel):
+    id: int
+    title: str
+    prompt: str | None
+    added_on: date
+    status: str
+    paragraphs: list[str]
+
+
+class EssayUpdateIn(BaseModel):
+    title: str = Field(min_length=1, max_length=255)
+    prompt: str | None = Field(default=None, max_length=2000)
+    paragraphs: list[str] = Field(min_length=2, max_length=12)
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class EssayGradeIn(BaseModel):
+    essay_id: int
+    user_text: str = Field(default="", max_length=20000)
+    paragraph_texts: list[str] | None = Field(default=None, max_length=12)
+    paragraph_index: int | None = Field(default=None, ge=0, le=11)
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class EssaySubmitResult(BaseModel):
+    essay_id: int
+    user_text: str = Field(default="", max_length=20000)
+    paragraph_texts: list[str] | None = Field(default=None, max_length=12)
+    attempts: int = Field(default=1, ge=0, le=1000)
+    started_at: datetime | None = None
+    duration_sec: int | None = Field(default=None, ge=0, le=86400)
+
+    model_config = ConfigDict(extra="ignore")
+
+
+class EssaySubmitIn(BaseModel):
+    date: _dt.date | None = None
+    results: list[EssaySubmitResult] = Field(min_length=1, max_length=50)
+    started_at: datetime | None = None
+    duration_sec: int | None = Field(default=None, ge=0, le=86400)
+
+
+class EssayCommitIn(BaseModel):
+    """单篇过关即落库：默写文本 + 本篇计时。"""
+    user_text: str = Field(default="", max_length=20000)
+    paragraph_texts: list[str] | None = Field(default=None, max_length=12)
+    attempts: int = Field(default=1, ge=0, le=1000)
+    started_at: datetime | None = None
+    duration_sec: int | None = Field(default=None, ge=0, le=86400)
+
+    model_config = ConfigDict(extra="ignore")

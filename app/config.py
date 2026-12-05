@@ -66,6 +66,11 @@ MAX_REVIEW_PER_DAY = 40
 # 每日新词上限 N：环境变量为全局默认，词库可独立覆盖（wordlists.new_words_per_day）
 NEW_WORDS_PER_DAY = int(os.getenv("NEW_WORDS_PER_DAY", "20"))
 
+# WE 范文背诵：每日新范文上限 / 一遍过每段词准确率阈值 / 段级匹配相似度阈值
+NEW_ESSAYS_PER_DAY = int(os.getenv("NEW_ESSAYS_PER_DAY", "2"))
+ESSAY_PARA_ACC = float(os.getenv("ESSAY_PARA_ACC", "0.90"))
+ESSAY_PARA_SIM_THR = float(os.getenv("ESSAY_PARA_SIM_THR", "0.55"))
+
 # 练习日界：每天 DAY_START_HOUR 点（默认凌晨 5 点）到次日同点算一天，
 # 凌晨熬夜完成的练习归属前一天。
 DAY_START_HOUR = int(os.getenv("DAY_START_HOUR", "5"))

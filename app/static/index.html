@@ -167,6 +167,21 @@
   .imp-result{margin-top:10px;padding:8px 12px;border-radius:8px;font-size:12.5px;line-height:1.6;background:var(--bg);color:var(--muted);min-height:18px}
   .imp-result.ok{background:var(--ok-soft);color:var(--ok)}
   .imp-result.err{background:var(--err-soft);color:var(--err)}
+  /* 范文管理列表 */
+  .em-row{display:flex;align-items:center;justify-content:space-between;gap:10px;
+        padding:9px 2px;border-bottom:1px solid var(--line)}
+  .em-row:last-child{border-bottom:none}
+  .em-info{min-width:0;display:flex;align-items:baseline;gap:8px;flex:1}
+  .em-info b{font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .em-meta{font-size:12px;color:var(--muted);flex:none}
+  .em-acts{display:flex;gap:6px;flex:none}
+  .em-act{padding:5px 12px;font-size:12px;border-radius:8px;border:1px solid var(--line);
+        background:var(--bg);color:var(--accent);cursor:pointer;font-family:inherit}
+  .em-act.danger{color:var(--err)}
+  .em-act:hover{border-color:var(--accent)}
+  .essay-lock{border:1.5px dashed var(--line);background:var(--bg);color:var(--muted);
+        border-radius:12px;padding:26px 16px;text-align:center;font-size:13.5px;cursor:pointer}
+  .essay-lock:hover{border-color:var(--accent);color:var(--accent)}
   .imp-tip2{color:var(--muted);font-size:11.5px;line-height:1.6;margin:12px 0 0}
   /* ---- 锻炼记录 ---- */
   .ex-body{padding:14px 16px 18px;overflow:auto}
@@ -409,12 +424,33 @@
     </div>
     <button class="btn ghost dash-import" id="btnExercise" style="color:var(--accent)">锻炼记录</button>
     <button class="btn ghost dash-import" id="btnAnalytics" style="color:var(--accent)">学情洞察</button>
+    <button class="btn ghost dash-import" id="btnEssayManage" style="color:var(--accent)">范文管理</button>
     <button class="btn ghost dash-import" id="btnLogout" style="color:var(--muted)">退出登录</button>
   </div>
 </aside>
 
+<div class="wrap" id="hubView" style="display:none">
+  <header>
+    <h1>选择背诵</h1>
+    <div class="sub">先选类型再进入内容 · Chunk 拼写背诵 / WE 范文背诵</div>
+  </header>
+  <div class="wl-grid">
+    <div class="wl-card" id="hubChunk" style="cursor:pointer">
+      <div class="wl-card-name">Chunk 背诵</div>
+      <div class="wl-card-stats">PTE 词库 / FIB 下拉 / WE chunk · 艾宾浩斯拼写</div>
+      <div class="wl-card-n">进入词库列表 →</div>
+    </div>
+    <div class="wl-card" id="hubEssay" style="cursor:pointer">
+      <div class="wl-card-name">WE 范文背诵</div>
+      <div class="wl-card-stats">37 篇范文 · 每日 2 篇 · 整篇输入逐段批改</div>
+      <div class="wl-card-n">进入范文背诵 →</div>
+    </div>
+  </div>
+</div>
+
 <div class="wrap" id="listsView" style="display:none">
   <header>
+    <button class="back-link" id="btnListsBack">&#8592; 返回选择</button>
     <h1>我的词库</h1>
     <div class="sub">选择一个词库开始今日练习 · 各词库进度与每日新词相互独立</div>
   </header>
@@ -520,6 +556,70 @@
     <p style="font-size:13.5px;color:var(--muted)">提交今日背诵结果，当天再次进入将显示已完成。</p>
     <button class="btn primary" id="btnTplSubmit">提交今日结果</button>
     <div id="tplSubmitMsg"></div>
+  </div>
+</div>
+
+<div class="wrap" id="essayView" style="display:none">
+  <header>
+    <button class="back-link" id="btnEssayBack">&#8592; 返回词库列表</button>
+    <h1>WE 范文背诵</h1>
+    <div class="sub"><span id="essayDate"></span> · 每日 2 篇新 + 艾宾浩斯复习 · 整篇输入 · 逐段批改</div>
+  </header>
+  <div class="bar" id="essayBar">
+    <div class="track"><div class="fill" id="essayFill"></div></div>
+    <div class="meta"><span id="essayProg">0 / 0</span><span id="essayTimer">每篇独立计时</span><span id="essayTag">已批改 / 总篇数</span></div>
+  </div>
+  <div id="essayBody"></div>
+  <div class="card finish" id="essayFinish" style="display:none">
+    <h2>今日范文背诵</h2>
+    <div class="stat">
+      <div><b id="essayFTotal"></b><span>总篇数</span></div>
+      <div><b id="essayFOne" style="color:var(--ok)"></b><span>已过关</span></div>
+      <div><b id="essayFRetry" style="color:var(--err)"></b><span>未过关</span></div>
+    </div>
+    <p style="font-size:13.5px;color:var(--muted)">每篇默写后各段词准确率 ≥90% 即自动记录「本日过关」并推进艾宾浩斯档，无需手动提交。</p>
+    <button class="btn primary" id="btnEssaySubmit" style="display:none">提交今日结果</button>
+    <div id="essaySubmitMsg"></div>
+  </div>
+  <button class="btn ghost" id="btnEssayImport" style="margin-top:14px">＋ 导入范文</button>
+</div>
+
+<div class="wl-overlay" id="essayImportOverlay">
+  <div class="wl-panel imp-panel">
+    <div class="wl-head">
+      <h3>导入 WE 范文</h3>
+      <div class="grp"><button class="wl-close" id="eiClose" title="关闭">&#10005;</button></div>
+    </div>
+    <div class="ex-body">
+      <p class="imp-tip">标题 + 正文（<b>空行分段</b>，2–12 段，每段≤2000 字符）。保存后进入每日 2 篇新 + 艾宾浩斯复习队列。</p>
+      <div class="ex-form">
+        <label class="full">标题<input type="text" id="eiTitle" maxlength="255" placeholder="如：WE 范文 01 · 科技类"></label>
+      </div>
+      <textarea id="eiText" class="imp-input" rows="12" spellcheck="false" placeholder="第一段正文…&#10;&#10;第二段正文…&#10;&#10;第三段正文…"></textarea>
+      <div class="imp-actions"><button class="btn primary" id="eiSave">保存范文</button></div>
+      <div class="imp-result" id="eiMsg"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wl-overlay" id="essayManageOverlay">
+  <div class="wl-panel imp-panel">
+    <div class="wl-head">
+      <h3>范文管理</h3>
+      <div class="grp"><button class="wl-close" id="emClose" title="关闭">&#10005;</button></div>
+    </div>
+    <div class="ex-body">
+      <div id="emList"></div>
+      <div id="emEdit" style="display:none">
+        <div class="ex-form">
+          <label class="full">标题<input type="text" id="emTitle" maxlength="255"></label>
+          <label class="full">Prompt<textarea id="emPrompt" rows="3" spellcheck="false"></textarea></label>
+        </div>
+        <textarea id="emText" class="imp-input" rows="12" spellcheck="false" placeholder="正文，空行分段（2–12 段）"></textarea>
+        <div class="imp-actions"><button class="btn primary" id="emSave">保存修改</button><button class="btn ghost" id="emCancel">返回列表</button></div>
+        <div class="imp-result" id="emMsg"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -1272,6 +1372,23 @@ function finish(){
   $("fTotal").textContent = QUEUE.length;
   $("fPass").textContent = oneShot;
   $("fRetry").textContent = QUEUE.length - oneShot;
+  if (!localStorage.getItem(queueKey() + "_submitted")) submitNow();
+}
+function submitNow(onDone){
+  var payload = resultsPayload();
+  if (payload.duration_sec > 10800 &&
+      !confirm("本次计时超过 3 小时（可能含中断/隔夜），仍按此时长提交？")){ if (onDone) onDone(); return; }
+  authFetch("/today/submit", {method:"POST", body: JSON.stringify(payload)})
+    .then(function(j){
+      localStorage.setItem(queueKey() + "_submitted", "1");
+      $("fTotal").textContent = j.total;
+      $("fPass").textContent = j.one_shot;
+      $("fRetry").textContent = j.retry;
+      $("btnDetail").textContent = "已提交 ✓ 查看详情";
+      loadDashboard();
+      if (onDone) onDone();
+    })
+    .catch(function(e){ alert("提交失败：" + e.message); if (onDone) onDone(); });
 }
 
 /* —— 完成页：查看详情 = POST /today/submit（幂等）+ 明细列表 —— */
@@ -1304,19 +1421,10 @@ function renderDetail(){
   });
 }
 $("btnDetail").addEventListener("click", function(){
-  var btn = $("btnDetail");
   if (localStorage.getItem(queueKey() + "_submitted")){ renderDetail(); return; }
-  var payload = resultsPayload();
-  if (payload.duration_sec > 10800 &&
-      !confirm("本次计时超过 3 小时（可能含中断/隔夜），仍按此时长提交？")) return;
+  var btn = $("btnDetail");
   btn.disabled = true; btn.textContent = "提交中…";
-  authFetch("/today/submit", {method:"POST", body: JSON.stringify(payload)})
-    .then(function(){
-      localStorage.setItem(queueKey() + "_submitted", "1");
-      btn.textContent = "已提交 ✓ 查看详情";
-      renderDetail(); loadDashboard();
-    })
-    .catch(function(e){ btn.disabled = false; btn.textContent = "查看详情"; alert("提交失败：" + e.message); });
+  submitNow(function(){ btn.disabled = false; renderDetail(); });
 });
 
 $("btnPlay").addEventListener("click", play);
@@ -1794,6 +1902,8 @@ function showAnalytics(){
   $("practiceView").style.display="none";
   $("adminView").style.display="none";
   $("templateView").style.display="none";
+  $("essayView").style.display="none";
+  $("hubView").style.display="none";
   $("analyticsView").style.display="";
   authFetch("/wordlists").then(function(wls){
     var sel=$("anWl"),cur=sel.value;
@@ -1862,14 +1972,27 @@ document.addEventListener("keydown", armAudio, true);
 document.addEventListener("touchstart", armAudio, true);
 
 /* ================= 词库主页 ================= */
+function showHub(){
+  CUR_WL = null;
+  essStopTimer();
+  document.body.classList.add("lists-mode");
+  ["listsView","practiceView","adminView","templateView","analyticsView","essayView"].forEach(function(id){ $(id).style.display = "none"; });
+  $("hubView").style.display = "";
+  setDashMode(false);
+}
+$("hubChunk").addEventListener("click", showLists);
+$("hubEssay").addEventListener("click", enterEssay);
+$("btnListsBack").addEventListener("click", showHub);
 function showLists(){
   CUR_WL = null;
   document.body.classList.add("lists-mode");
+  $("hubView").style.display = "none";
   $("listsView").style.display = "";
   $("practiceView").style.display = "none";
   $("adminView").style.display = "none";
   $("templateView").style.display = "none";
   $("analyticsView").style.display = "none";
+  $("essayView").style.display = "none";
   setDashMode(false);
   $("wlGrid").innerHTML = '<div class="wl-empty">加载中…</div>';
   authFetch("/wordlists").then(renderListsGrid).catch(function(e){
@@ -1982,6 +2105,8 @@ function enterWordlist(wl){
   $("listsView").style.display = "none";
   $("templateView").style.display = "none";
   $("analyticsView").style.display = "none";
+  $("essayView").style.display = "none";
+  $("hubView").style.display = "none";
   setDashMode(false);
   $("practiceView").style.display = "";
   $("pracTitle").textContent = wl.name;
@@ -2109,6 +2234,8 @@ function enterTemplate(wl){
   $("practiceView").style.display = "none";
   $("adminView").style.display = "none";
   $("analyticsView").style.display = "none";
+  $("essayView").style.display = "none";
+  $("hubView").style.display = "none";
   $("templateView").style.display = "";
   $("tplTitle").textContent = wl.name;
   $("dashWlName").textContent = wl.name;
@@ -2133,6 +2260,288 @@ function enterTemplate(wl){
     $("tplBody").innerHTML = '<div class="wl-empty">加载失败：' + esc(e.message) + '</div>';
   });
 }
+
+/* ---- WE 范文背诵：整篇输入 + 逐段批改 ---- */
+var ESS = null, essQueue = [], essGrade = {}, essParaGrades = {}, essTimers = {};
+function essFmt(ms){
+  var s = Math.max(0, Math.floor(ms / 1000));
+  var h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), ss = s % 60;
+  function p(n){ return (n < 10 ? "0" : "") + n; }
+  return (h ? p(h) + ":" : "") + p(m) + ":" + p(ss);
+}
+function essTickOne(eid){
+  if (essCommitted[eid] === true) return;
+  var t = essTimers[eid], el = $("etm-" + eid);
+  if (t && el) el.textContent = "用时 " + essFmt(Date.now() - t.start);
+}
+function essStartEssay(eid){
+  if (essTimers[eid]) return;
+  essTimers[eid] = {start: Date.now(), id: setInterval(function(){ essTickOne(eid); }, 1000)};
+  essTickOne(eid);
+}
+function essStopTimer(){
+  Object.keys(essTimers).forEach(function(k){ clearInterval(essTimers[k].id); });
+  essTimers = {};
+}
+function essDraftKey(){ return "essayDraft_" + ((ESS && ESS.date) || ""); }
+function essDraftLoad(){ try { return JSON.parse(localStorage.getItem(essDraftKey()) || "{}"); } catch(_){ return {}; } }
+function essDraftSave(){
+  var d = {};
+  essQueue.forEach(function(e){
+    var w = document.querySelector('.essay-input[data-eid="' + e.id + '"]');
+    var ps = [].slice.call(document.querySelectorAll('.essay-pinput[data-eid="' + e.id + '"]')).map(function(t){ return t.value; });
+    d[e.id] = {w: w ? w.value : "", p: ps};
+  });
+  localStorage.setItem(essDraftKey(), JSON.stringify(d));
+}
+function enterEssay(){
+  document.body.classList.remove("lists-mode");
+  ["listsView","practiceView","adminView","analyticsView","templateView","hubView"].forEach(function(id){ $(id).style.display = "none"; });
+  $("essayView").style.display = "";
+  $("dash").classList.remove("open");
+  document.body.classList.remove("dash-open");
+  setDashMode(true);
+  essStopTimer();
+  ESS = null; essGrade = {};
+  $("essayBody").innerHTML = '<div class="wl-empty">加载中…</div>';
+  $("essayFinish").style.display = "none";
+  $("essaySubmitMsg").innerHTML = "";
+  authFetch("/essays/today").then(initEssay).catch(function(e){
+    if (e.status === 401){ showAuth(); return; }
+    $("essayBody").innerHTML = '<div class="wl-empty">加载失败：' + esc(e.message) + '</div>';
+  });
+}
+function initEssay(j){
+  ESS = j; essQueue = j.new.concat(j.review).concat(j.done || []); essGrade = {}; essParaGrades = {};
+  $("essayDate").textContent = j.date;
+  var draft = essDraftLoad(), html = "";
+  if (!essQueue.length) html = '<div class="wl-empty">今日无新篇也无到期复习。点下方「导入范文」添加。</div>';
+  essQueue.forEach(function(e){
+    html += '<div class="card" style="margin-bottom:14px">'
+      + '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><b>' + esc(e.title) + '</b><span style="color:var(--muted);font-size:12.5px"><span id="etm-' + e.id + '">未开始</span> · ' + esc(e.status) + '</span></div>'
+      + (e.prompt ? '<div style="font-size:13px;color:var(--muted);margin-bottom:8px;line-height:1.6"><b>Prompt:</b> ' + esc(e.prompt) + '</div>' : '')
+      + '<div id="eph-' + e.id + '"></div></div>';
+  });
+  $("essayBody").innerHTML = html;
+  essQueue.forEach(function(e){
+    var d = draft[e.id] || {};
+    if (d.p && d.p.length){ essRenderPara(e, d.p, null); essStartEssay(e.id); }
+    else if (d.w){ essRenderWhole(e, d.w, false); essStartEssay(e.id); }
+    else essRenderWhole(e, "", true);
+  });
+  $("essayFinish").style.display = essQueue.length ? "" : "none";
+  essCommitted = {};
+  (ESS.committed || []).forEach(function(id){ essCommitted[id] = true; });
+  essQueue.forEach(function(e){
+    if (essCommitted[e.id] === true){
+      var b = $("etm-" + e.id);
+      if (b) b.innerHTML = '<span style="color:var(--ok)">本日过关 ✓</span>';
+    }
+  });
+  essUpdateProg();
+}
+function essUpdateProg(){
+  var n = essQueue.filter(function(e){ return essCommitted[e.id] === true; }).length, t = essQueue.length;
+  $("essayProg").textContent = n + " / " + t;
+  $("essayFill").style.width = (t ? Math.round(n / t * 100) : 0) + "%";
+  essRefreshFinish();
+}
+function essOpsSpans(g){
+  var h = "";
+  (g.ops || []).forEach(function(o){
+    if (o.op === "equal") h += '<span style="color:var(--ok)">' + esc(o.ref) + '</span> ';
+    else if (o.op === "sub") h += '<span style="color:var(--err);text-decoration:underline">' + esc(o.ref) + '</span><span style="color:var(--accent);font-size:12px">〔你写 ' + esc(o.usr) + '〕</span> ';
+    else if (o.op === "del") h += '<span style="color:var(--err);text-decoration:line-through" title="漏词">' + esc(o.ref) + '</span> ';
+    else h += '<span style="color:var(--accent)" title="多词">' + esc(o.usr) + '</span> ';
+  });
+  return h;
+}
+function essRenderWhole(e, w, locked){
+  if (locked){
+    $("eph-" + e.id).innerHTML = '<div class="essay-lock" data-eid="' + e.id + '">点击开始默写本篇 · 启动本篇计时</div>';
+    return;
+  }
+  $("eph-" + e.id).innerHTML =
+    '<textarea class="imp-input essay-input" data-eid="' + e.id + '" rows="8" spellcheck="false" placeholder="整篇默写 / 输入，换行分段">' + esc(w) + '</textarea>'
+    + '<div class="imp-actions"><button class="btn primary essay-grade" data-eid="' + e.id + '">批改（整篇 → 分段）</button></div>'
+    + '<div class="essay-result" id="er-' + e.id + '"></div>';
+}
+function essRenderPara(e, texts, grades){
+  var h = "";
+  e.paragraphs.forEach(function(ref, i){
+    var g = grades && grades[i];
+    var score = g ? '<b style="color:' + (g.acc >= 0.9 ? "var(--ok)" : "var(--err)") + '">' + Math.round(g.acc * 100) + '%</b>' : '<span style="color:var(--muted)">—</span>';
+    h += '<div style="border-top:1px solid var(--line);padding-top:10px;margin-top:10px">'
+      + '<div style="font-size:12.5px;color:var(--muted);margin-bottom:4px">P' + (i + 1) + ' · 准确率 ' + score
+      + (g && g.acc < 0.9 ? ' · <span style="color:var(--err)">低于90%，可重默</span>' : '') + '</div>'
+      + '<textarea class="imp-input essay-pinput" data-eid="' + e.id + '" data-idx="' + i + '" rows="4" spellcheck="false">' + esc(texts[i] || "") + '</textarea>'
+      + '<div class="imp-actions"><button class="btn ghost essay-rewrite" data-eid="' + e.id + '" data-idx="' + i + '">重默</button>'
+      + '<button class="btn primary essay-pgrade" data-eid="' + e.id + '" data-idx="' + i + '">批改</button></div>'
+      + '<div style="margin-top:6px;font-size:13px;color:var(--muted);line-height:1.7"><b>范文 P' + (i + 1) + '</b> ' + (g ? essOpsSpans(g) : esc(ref)) + '</div>'
+      + '</div>';
+  });
+  $("eph-" + e.id).innerHTML = h;
+}
+function essDoGrade(eid){
+  var e = essQueue.filter(function(x){ return x.id === eid; })[0]; if (!e) return;
+  var ta = document.querySelector('.essay-input[data-eid="' + eid + '"]');
+  var blocks = (ta ? ta.value : "").split(/\n+/).map(function(s){ return s.trim(); }).filter(Boolean);
+  $("er-" + eid).innerHTML = '<div class="wl-empty">批改中…</div>';
+  authFetch("/essays/grade", {method:"POST", body: JSON.stringify({essay_id: eid, paragraph_texts: blocks})})
+    .then(function(g){
+      essGrade[eid] = g;
+      var texts = e.paragraphs.map(function(_, i){ return blocks[i] || ""; });
+      var grades = {}; g.paragraphs.forEach(function(p){ grades[p.index] = p; });
+      essParaGrades[eid] = grades;
+      essRenderPara(e, texts, grades);
+      essUpdateProg(); essDraftSave(); essCheckPass(eid);
+    })
+    .catch(function(err){ $("er-" + eid).innerHTML = '<div class="wl-empty">批改失败：' + esc(err.message) + '</div>'; });
+}
+function essPGrade(eid, idx){
+  var ta = document.querySelector('.essay-pinput[data-eid="' + eid + '"][data-idx="' + idx + '"]');
+  var txt = ta ? ta.value : "";
+  authFetch("/essays/grade", {method:"POST", body: JSON.stringify({essay_id: eid, paragraph_texts: [txt], paragraph_index: idx})})
+    .then(function(g){
+      var e = essQueue.filter(function(x){ return x.id === eid; })[0];
+      var grades = essParaGrades[eid] || {}; grades[idx] = g.paragraphs[0]; essParaGrades[eid] = grades;
+      var texts = [].slice.call(document.querySelectorAll('.essay-pinput[data-eid="' + eid + '"]')).map(function(t){ return t.value; });
+      essRenderPara(e, texts, grades);
+      essDraftSave(); essCheckPass(eid);
+    })
+    .catch(function(err){ alert("批改失败：" + err.message); });
+}
+function essRewrite(eid, idx){
+  var e = essQueue.filter(function(x){ return x.id === eid; })[0];
+  var grades = essParaGrades[eid] || {}; delete grades[idx]; essParaGrades[eid] = grades;
+  var texts = [].slice.call(document.querySelectorAll('.essay-pinput[data-eid="' + eid + '"]')).map(function(t){ return t.value; });
+  texts[idx] = "";
+  essRenderPara(e, texts, grades);
+  var ta = document.querySelector('.essay-pinput[data-eid="' + eid + '"][data-idx="' + idx + '"]');
+  if (ta) ta.focus();
+  essDraftSave();
+}
+$("btnEssayBack").addEventListener("click", function(){ showHub(); });
+$("essayBody").addEventListener("click", function(ev){
+  var lk = ev.target.closest(".essay-lock");
+  if (lk){
+    var eid = +lk.dataset.eid;
+    essStartEssay(eid);
+    var e = essQueue.filter(function(x){ return x.id === eid; })[0];
+    var d = essDraftLoad()[eid] || {};
+    essRenderWhole(e, d.w || "", false);
+    var ta = document.querySelector('.essay-input[data-eid="' + eid + '"]');
+    if (ta) ta.focus();
+    return;
+  }
+  var g = ev.target.closest(".essay-grade"), pg = ev.target.closest(".essay-pgrade"), rw = ev.target.closest(".essay-rewrite");
+  if (g){ essDoGrade(+g.dataset.eid); return; }
+  if (pg){ essPGrade(+pg.dataset.eid, +pg.dataset.idx); return; }
+  if (rw){ essRewrite(+rw.dataset.eid, +rw.dataset.idx); return; }
+});
+$("essayBody").addEventListener("input", function(ev){
+  if (ev.target.classList.contains("essay-input") || ev.target.classList.contains("essay-pinput")) essDraftSave();
+});
+var essCommitted = {};
+function essCheckPass(eid){
+  if (essCommitted[eid]) return;
+  var e = essQueue.filter(function(x){ return x.id === eid; })[0];
+  if (!e) return;
+  var g = essParaGrades[eid] || {};
+  var pass = e.paragraphs.every(function(_, i){ return g[i] && g[i].acc >= 0.9; });
+  if (pass) essCommitEssay(eid);
+}
+function essCommitEssay(eid){
+  if (essCommitted[eid]) return;
+  essCommitted[eid] = "pending";
+  var t = essTimers[eid];
+  var timing = t ? {started_at: new Date(t.start).toISOString(),
+                    duration_sec: Math.round((Date.now() - t.start) / 1000)} : {};
+  var ps = [].slice.call(document.querySelectorAll('.essay-pinput[data-eid="' + eid + '"]'));
+  var w = document.querySelector('.essay-input[data-eid="' + eid + '"]');
+  var body = ps.length
+    ? Object.assign({paragraph_texts: ps.map(function(x){ return x.value; }), attempts: 1}, timing)
+    : Object.assign({user_text: w ? w.value : "", attempts: 1}, timing);
+  $("essaySubmitMsg").innerHTML = "记录中…";
+  authFetch("/essays/" + eid + "/commit", {method:"POST", body: JSON.stringify(body)})
+    .then(function(){
+      essCommitted[eid] = true;
+      var badge = $("etm-" + eid);
+      if (badge) badge.innerHTML = '<span style="color:var(--ok)">本日过关 ✓</span>';
+      essUpdateProg(); essRefreshFinish(); essDraftSave();
+      var done = essQueue.filter(function(e){ return essCommitted[e.id] === true; }).length;
+      $("essaySubmitMsg").innerHTML = '<span style="color:var(--ok)">已记录过关 ' + done + ' / ' + essQueue.length + '。</span>';
+    })
+    .catch(function(e){
+      essCommitted[eid] = false;
+      $("essaySubmitMsg").innerHTML = '<span style="color:var(--err)">记录失败：' + esc(e.message) + '</span>';
+    });
+}
+function essRefreshFinish(){
+  var done = essQueue.filter(function(e){ return essCommitted[e.id] === true; }).length;
+  $("essayFTotal").textContent = essQueue.length;
+  $("essayFOne").textContent = done;
+  $("essayFRetry").textContent = essQueue.length - done;
+}
+$("btnEssayImport").addEventListener("click", function(){ $("essayImportOverlay").classList.add("open"); $("eiMsg").innerHTML = ""; });
+$("eiClose").addEventListener("click", function(){ $("essayImportOverlay").classList.remove("open"); });
+/* ---- 范文管理 ---- */
+var emCur = null;
+function emShowList(){
+  $("emEdit").style.display = "none"; $("emList").style.display = "";
+  $("emList").innerHTML = '<div class="wl-empty">加载中…</div>';
+  authFetch("/essays").then(function(rows){
+    if (!rows.length){ $("emList").innerHTML = '<div class="wl-empty">暂无范文。</div>'; return; }
+    var h = "";
+    rows.forEach(function(r){
+      h += '<div class="em-row">'
+        + '<div class="em-info"><b title="' + esc(r.title) + '">' + esc(r.title) + '</b>'
+        + '<span class="em-meta">' + esc(r.status) + ' · ' + r.paragraphs + ' 段</span></div>'
+        + '<div class="em-acts"><button class="em-act em-edit" data-id="' + r.id + '">编辑</button>'
+        + '<button class="em-act danger em-del" data-id="' + r.id + '">删除</button></div></div>';
+    });
+    $("emList").innerHTML = h;
+  }).catch(function(e){ $("emList").innerHTML = '<div class="wl-empty">加载失败：' + esc(e.message) + '</div>'; });
+}
+function emLoad(id){
+  authFetch("/essays/" + id).then(function(d){
+    emCur = id;
+    $("emTitle").value = d.title; $("emPrompt").value = d.prompt || "";
+    $("emText").value = d.paragraphs.join("\n\n");
+    $("emMsg").innerHTML = "";
+    $("emList").style.display = "none"; $("emEdit").style.display = "";
+  }).catch(function(e){ alert("加载失败：" + e.message); });
+}
+$("btnEssayManage").addEventListener("click", function(){ $("essayManageOverlay").classList.add("open"); emShowList(); });
+$("emClose").addEventListener("click", function(){ $("essayManageOverlay").classList.remove("open"); });
+$("emCancel").addEventListener("click", emShowList);
+$("emList").addEventListener("click", function(ev){
+  var ed = ev.target.closest(".em-edit"), dl = ev.target.closest(".em-del");
+  if (ed){ emLoad(+ed.dataset.id); return; }
+  if (dl){
+    var id = +dl.dataset.id;
+    if (!confirm("删除该范文？其背诵进度也会清除。")) return;
+    authFetch("/essays/" + id, {method:"DELETE"}).then(emShowList).catch(function(e){ alert("删除失败：" + e.message); });
+  }
+});
+$("emSave").addEventListener("click", function(){
+  if (emCur == null) return;
+  var paras = $("emText").value.split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if (paras.length < 2){ $("emMsg").innerHTML = '<span style="color:var(--err)">至少 2 段（空行分段）。</span>'; return; }
+  $("emMsg").innerHTML = "保存中…";
+  authFetch("/essays/" + emCur, {method:"PUT", body: JSON.stringify({title: $("emTitle").value.trim(), prompt: $("emPrompt").value.trim() || null, paragraphs: paras})})
+    .then(function(){ emShowList(); })
+    .catch(function(e){ $("emMsg").innerHTML = '<span style="color:var(--err)">保存失败：' + esc(e.message) + '</span>'; });
+});
+$("essayImportOverlay").addEventListener("click", function(e){ if (e.target === this) this.classList.remove("open"); });
+$("eiSave").addEventListener("click", function(){
+  var title = $("eiTitle").value.trim();
+  var paras = $("eiText").value.split(/\n\s*\n/).map(function(s){ return s.trim(); }).filter(Boolean);
+  if (!title || paras.length < 2){ $("eiMsg").innerHTML = '<span style="color:var(--err)">需标题 + 至少 2 段（空行分段）。</span>'; return; }
+  authFetch("/essays", {method:"POST", body: JSON.stringify({title: title, paragraphs: paras})})
+    .then(function(){ $("essayImportOverlay").classList.remove("open"); $("eiTitle").value = ""; $("eiText").value = ""; enterEssay(); })
+    .catch(function(e){ $("eiMsg").innerHTML = '<span style="color:var(--err)">保存失败：' + esc(e.message) + '</span>'; });
+});
 
 function initTpl(j){
   tplServerSummary = j.submitted_summary || null;
@@ -2796,15 +3205,18 @@ function tplShowFinish(){
       msg.textContent = "";
     }
   } else {
-    btn.style.display = ""; btn.disabled = false;
-    btn.textContent = "提交今日结果";
+    btn.style.display = ""; btn.disabled = true;
+    btn.textContent = "提交中…";
     msg.textContent = "";
+    tplSubmitNow();
   }
   $("tplFinish").style.display = "";
 }
-$("btnTplSubmit").addEventListener("click", function(){
-  if (!TPL) return;
-  var btn = this;
+var tplSubmitting = false;
+function tplSubmitNow(){
+  if (!TPL || tplSubmitting) return;
+  tplSubmitting = true;
+  var btn = $("btnTplSubmit");
   btn.disabled = true; btn.textContent = "提交中…";
   var results = [];
   TPL.sections.forEach(function(sec){
@@ -2816,7 +3228,7 @@ $("btnTplSubmit").addEventListener("click", function(){
   var startedAt = TPL.startedAt || Date.now();
   var dur = Math.max(0, Math.round((Date.now() - startedAt)/1000));
   if (dur > 10800 && !confirm("本次计时超过 3 小时（可能含中断/隔夜），仍按此时长提交？")){
-    btn.disabled = false; btn.textContent = "提交今日结果"; return;
+    tplSubmitting = false; btn.disabled = false; btn.textContent = "提交今日结果"; return;
   }
   authFetch("/templates/today/submit", {
     method: "POST",
@@ -2826,13 +3238,14 @@ $("btnTplSubmit").addEventListener("click", function(){
     localStorage.setItem(tplKey() + "_submitted", "1");
     TPL.submitted = true;
     saveTpl();
-    btn.textContent = "已提交 ✓ · 今日已背";
     if (CUR_WL){ CUR_WL.today_done = true; setDashMode(true); }
+    tplSubmitting = false; tplShowFinish();
   }).catch(function(e){
-    btn.disabled = false; btn.textContent = "提交今日结果";
+    tplSubmitting = false; btn.disabled = false; btn.textContent = "提交今日结果";
     alert("提交失败：" + e.message);
   });
-});
+}
+$("btnTplSubmit").addEventListener("click", tplSubmitNow);
 $("btnTplRestart").addEventListener("click", function(){
   if (!TPL) return;
   if (!confirm("确定重新开始今日？将清空今天的模板背诵记录，可重新背诵并再次提交。")) return;
@@ -3023,7 +3436,7 @@ function bootApp(){
     UID = String(me.id);
     IS_ADMIN = !!me.is_admin;
     $("btnAdmin").style.display = IS_ADMIN ? "" : "none";
-    showLists();
+    showHub();
   }).catch(function(e){
     if (e.status === 401){ showAuth(); return; }
     alert("加载失败：" + e.message);
